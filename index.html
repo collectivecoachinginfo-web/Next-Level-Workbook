@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Next Level — Leadership Development Workbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --berry:#843a58;--berry-dark:#6b2e47;--berry-light:#a0566e;
+  --cream:#eed9c4;--cream-light:#f8f1ea;
+  --taupe:#9a7364;--taupe-light:#c4a898;
+  --white:#ffffff;--text-dark:#2e1a24;--text-body:#4a3540;--bg-page:#faf7f4;
+  --green:#3a6b4a;--green-light:#edf5f0;
+  --nav-h:60px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;background:var(--bg-page);color:var(--text-dark);margin:0;padding:0;min-height:100vh}
+
+/* ═══ TOP NAV ═══ */
+.top-nav{background:var(--berry);height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:300}
+.nav-left{display:flex;align-items:center;gap:14px}
+.hamburger{background:none;border:none;cursor:pointer;padding:6px;display:flex;flex-direction:column;gap:5px;flex-shrink:0}
+.hamburger span{display:block;width:22px;height:2px;background:var(--cream);border-radius:2px;transition:all 0.25s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.nav-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;color:var(--white);letter-spacing:0.5px}
+.nav-title em{color:var(--cream);font-style:italic}
+.nav-tabs{display:flex;gap:0}
+.nav-tab{background:none;border:none;padding:0 18px;height:var(--nav-h);font-family:'Jost',sans-serif;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(238,217,196,0.55);cursor:pointer;border-bottom:3px solid transparent;transition:all 0.2s;white-space:nowrap}
+.nav-tab:hover{color:var(--cream)}
+.nav-tab.active{color:var(--cream);border-bottom-color:var(--cream)}
+.nav-right{display:flex;gap:8px;align-items:center}
+.nav-export-btn{background:rgba(238,217,196,0.12);border:1px solid rgba(238,217,196,0.25);color:var(--cream);font-family:'Jost',sans-serif;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:7px 14px;border-radius:20px;cursor:pointer;transition:all 0.2s;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.nav-export-btn:hover{background:rgba(238,217,196,0.22)}
+
+/* ═══ SLIDE-OUT DRAWER ═══ */
+.drawer-overlay{position:fixed;inset:0;background:rgba(46,26,36,0.5);z-index:400;opacity:0;pointer-events:none;transition:opacity 0.25s}
+.drawer-overlay.open{opacity:1;pointer-events:all}
+.drawer{position:fixed;left:0;top:0;bottom:0;width:290px;background:var(--white);z-index:401;transform:translateX(-100%);transition:transform 0.28s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;overflow:hidden}
+.drawer.open{transform:translateX(0)}
+.drawer-header{background:var(--berry);padding:20px 20px 16px;flex-shrink:0}
+.drawer-logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:var(--white)}
+.drawer-logo em{color:var(--cream);font-style:italic}
+.drawer-sub{font-size:11px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:rgba(238,217,196,0.55);margin-top:2px}
+.drawer-close{position:absolute;top:14px;right:14px;background:none;border:none;color:rgba(238,217,196,0.6);font-size:24px;cursor:pointer;line-height:1;padding:4px}
+.drawer-body{flex:1;overflow-y:auto;padding:16px 0}
+.drawer-section-label{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--taupe-light);padding:10px 20px 6px}
+.drawer-link{display:flex;align-items:center;gap:10px;padding:9px 20px;font-size:14px;font-weight:400;color:var(--text-body);cursor:pointer;transition:background 0.15s;text-decoration:none;border:none;background:none;width:100%;text-align:left}
+.drawer-link:hover{background:var(--cream-light);color:var(--berry)}
+.drawer-link .dl-badge{font-size:10px;font-weight:700;letter-spacing:1px;background:var(--cream);color:var(--berry);padding:2px 7px;border-radius:10px;margin-left:auto;flex-shrink:0}
+.drawer-divider{height:1px;background:var(--cream);margin:8px 20px}
+.drawer-footer{padding:16px 20px;border-top:1px solid var(--cream);flex-shrink:0}
+.drawer-export-row{display:flex;flex-direction:column;gap:6px}
+.drawer-exp-btn{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:8px;font-family:'Jost',sans-serif;font-size:13px;font-weight:500;cursor:pointer;border:1.5px solid var(--cream);background:white;color:var(--text-body);transition:all 0.15s;width:100%}
+.drawer-exp-btn:hover{border-color:var(--berry);color:var(--berry)}
+.drawer-exp-btn.primary{background:var(--berry);border-color:var(--berry);color:white}
+.drawer-exp-btn.primary:hover{background:var(--berry-dark)}
+
+/* ═══ PAGE TABS ═══ */
+.page{display:none}
+.page.active{display:block}
+
+/* ═══ PROGRESS BAR ═══ */
+.progress-bar-wrap{background:var(--berry-dark);padding:11px 24px}
+.progress-bar-inner{max-width:840px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.progress-label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(238,217,196,0.5);white-space:nowrap}
+.bar-track{flex:1;height:5px;background:rgba(238,217,196,0.15);border-radius:10px;overflow:hidden}
+.bar-fill{height:100%;background:var(--cream);border-radius:10px;transition:width 0.6s ease;width:0%}
+.progress-pct{font-size:12px;font-weight:700;color:var(--cream);min-width:36px;text-align:right}
+
+/* ═══ HEADER ═══ */
+.page-header{background:var(--berry);padding:44px 24px 36px;position:relative;overflow:hidden}
+.page-header::before{content:'';position:absolute;top:-100px;right:-100px;width:500px;height:500px;border-radius:50%;background:rgba(238,217,196,0.05)}
+.page-header::after{content:'';position:absolute;bottom:-80px;left:5%;width:350px;height:350px;border-radius:50%;background:rgba(238,217,196,0.04)}
+.page-header-inner{max-width:840px;margin:0 auto;position:relative;z-index:1}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:rgba(238,217,196,0.6);margin-bottom:12px}
+.page-header h1{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:300;color:var(--white);line-height:1.15;margin-bottom:8px}
+.page-header h1 em{color:var(--cream);font-style:italic}
+.page-header-sub{font-size:15px;font-weight:300;color:rgba(255,255,255,0.65);line-height:1.6;margin-bottom:24px;max-width:540px}
+.header-meta{display:flex;gap:12px;flex-wrap:wrap}
+.meta-pill{display:flex;align-items:center;gap:7px;background:rgba(238,217,196,0.1);border:1px solid rgba(238,217,196,0.2);border-radius:30px;padding:7px 14px;color:var(--cream);font-size:12px;font-weight:500}
+
+/* ═══ MAIN CONTENT ═══ */
+.main{max-width:840px;margin:0 auto;padding:32px 24px 80px}
+
+/* ═══ CARDS ═══ */
+.intro-card{background:var(--white);border:1px solid var(--cream);border-radius:14px;padding:28px;margin-bottom:28px}
+.intro-card h2{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:400;color:var(--berry);margin-bottom:10px}
+.intro-card p{font-size:14px;font-weight:300;line-height:1.8;color:var(--text-body);margin-bottom:10px}
+.intro-card p:last-child{margin-bottom:0}
+.core-belief{background:var(--cream-light);border-left:3px solid var(--berry);border-radius:0 8px 8px 0;padding:14px 18px;margin-top:14px;font-size:14px;font-style:italic;line-height:1.7;color:var(--text-body)}
+
+/* ═══ SESSION CARDS ═══ */
+.session-card{background:var(--white);border:1px solid var(--cream);border-radius:14px;margin-bottom:12px;overflow:hidden;transition:box-shadow 0.2s}
+.session-card:hover{box-shadow:0 3px 16px rgba(132,58,88,0.07)}
+.session-card.completed .session-header{background:var(--green-light)}
+.session-card.completed .session-date-badge{background:var(--green);color:white}
+.session-header{padding:16px 20px;display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none}
+.session-date-badge{background:var(--berry);color:white;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:5px 10px;border-radius:7px;white-space:nowrap;flex-shrink:0}
+.session-number{font-family:'Cormorant Garamond',serif;font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--taupe);flex-shrink:0;min-width:72px}
+.session-title-wrap{flex:1;min-width:0}
+.session-title{font-size:15px;font-weight:600;color:var(--text-dark);line-height:1.3}
+.session-theme{font-size:12px;font-weight:400;color:var(--taupe);margin-top:2px;font-style:italic}
+.session-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.check-btn{width:26px;height:26px;border-radius:50%;border:2px solid var(--cream);background:white;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;flex-shrink:0}
+.check-btn:hover{border-color:var(--berry)}
+.check-btn.checked{background:var(--green);border-color:var(--green)}
+.check-btn svg{opacity:0;transition:opacity 0.2s}
+.check-btn.checked svg{opacity:1}
+.chevron{color:var(--taupe-light);transition:transform 0.25s;flex-shrink:0}
+.session-card.open .chevron{transform:rotate(180deg)}
+.session-body{display:none;padding:0 20px 20px}
+.session-card.open .session-body{display:block}
+.session-divider{height:1px;background:var(--cream);margin-bottom:16px}
+.review-label{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--berry);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.review-label::after{content:'';flex:1;height:1px;background:var(--cream)}
+.content-block{margin-bottom:16px}
+.content-block h4{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--taupe);margin-bottom:7px}
+.content-block p{font-size:14px;font-weight:300;line-height:1.75;color:var(--text-body)}
+.skills-grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.skill-tag{background:var(--cream-light);border:1px solid var(--cream);border-radius:20px;padding:4px 11px;font-size:12px;font-weight:500;color:var(--text-body)}
+.outputs-list{list-style:none;display:flex;flex-direction:column;gap:5px}
+.outputs-list li{display:flex;align-items:flex-start;gap:9px;font-size:14px;font-weight:300;line-height:1.6;color:var(--text-body)}
+.outputs-list li::before{content:'→';color:var(--berry);font-weight:600;flex-shrink:0;margin-top:1px}
+.impact-block{background:var(--cream-light);border-radius:9px;padding:14px 16px;margin-top:14px}
+.impact-block .impact-label{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--berry);margin-bottom:5px}
+.impact-block p{font-size:13px;font-weight:300;line-height:1.7;color:var(--text-body);font-style:italic}
+.reviewed-row{display:flex;align-items:center;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--cream)}
+.reviewed-row label{font-size:13px;font-weight:500;color:var(--text-body);cursor:pointer;display:flex;align-items:center;gap:9px;flex:1}
+.review-checkbox{width:17px;height:17px;border-radius:4px;border:2px solid var(--cream);background:white;cursor:pointer;appearance:none;-webkit-appearance:none;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all 0.2s;position:relative}
+.review-checkbox:checked{background:var(--berry);border-color:var(--berry)}
+.review-checkbox:checked::after{content:'✓';position:absolute;color:white;font-size:11px;font-weight:700}
+.review-date{font-size:11px;color:var(--taupe-light);text-align:right;white-space:nowrap}
+.holiday-card{background:var(--cream-light);border:1px dashed var(--taupe-light);border-radius:14px;padding:16px 20px;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+.holiday-icon{font-size:22px;flex-shrink:0}
+.holiday-text .holiday-date{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--taupe);margin-bottom:3px}
+.holiday-text .holiday-name{font-size:14px;font-weight:500;color:var(--text-body)}
+.holiday-text .holiday-note{font-size:12px;font-weight:300;color:var(--taupe-light)}
+.upcoming-badge{background:var(--cream);color:var(--berry);font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:2px 7px;border-radius:4px;margin-left:7px;vertical-align:middle}
+.portfolio-section{background:var(--white);border:1px solid var(--cream);border-radius:14px;padding:24px;margin-bottom:12px}
+.portfolio-section h3{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;color:var(--berry);margin-bottom:4px}
+.portfolio-section .port-sub{font-size:13px;font-weight:300;color:var(--taupe);margin-bottom:16px}
+.portfolio-list{display:flex;flex-direction:column;gap:6px}
+.port-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;border:1px solid var(--cream);background:var(--bg-page)}
+.port-check{width:18px;height:18px;border-radius:50%;border:2px solid var(--cream);background:white;cursor:pointer;appearance:none;-webkit-appearance:none;flex-shrink:0;position:relative;transition:all 0.2s}
+.port-check:checked{background:var(--berry);border-color:var(--berry)}
+.port-check:checked::after{content:'✓';position:absolute;color:white;font-size:10px;font-weight:700;top:50%;left:50%;transform:translate(-50%,-50%)}
+.port-item label{font-size:13px;font-weight:400;color:var(--text-body);cursor:pointer;line-height:1.4}
+.footer-note{text-align:center;padding:20px;color:var(--taupe-light);font-size:12px;font-weight:300}
+.footer-note strong{color:var(--taupe);font-weight:500}
+
+/* ═══════════════════════════════════
+   PAGE 2 — LEADERSHIP PROFICIENCY MAP
+═══════════════════════════════════ */
+.map-header{background:var(--berry);padding:44px 24px 36px;position:relative;overflow:hidden}
+.map-header::before{content:'';position:absolute;top:-100px;right:-100px;width:500px;height:500px;border-radius:50%;background:rgba(238,217,196,0.05)}
+.map-header-inner{max-width:840px;margin:0 auto;position:relative;z-index:1}
+.map-header h1{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:300;color:var(--white);line-height:1.15;margin-bottom:6px}
+.map-header h1 em{color:var(--cream);font-style:italic}
+.map-header-sub{font-size:14px;font-weight:300;color:rgba(255,255,255,0.65);line-height:1.6;max-width:540px}
+
+/* Participant Info */
+.participant-card{background:var(--white);border:1px solid var(--cream);border-radius:14px;padding:24px;margin-bottom:24px}
+.participant-card h3{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;color:var(--berry);margin-bottom:16px}
+.participant-fields{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.field-group label{display:block;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--taupe);margin-bottom:5px}
+.field-group input{width:100%;border:1px solid var(--cream);border-radius:8px;padding:9px 12px;font-family:'Jost',sans-serif;font-size:14px;font-weight:400;color:var(--text-dark);background:var(--bg-page);outline:none;transition:border-color 0.2s}
+.field-group input:focus{border-color:var(--berry)}
+
+/* About / Instructions */
+.about-map-card{background:var(--white);border:1px solid var(--cream);border-radius:14px;padding:24px;margin-bottom:24px}
+.about-map-card h3{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;color:var(--berry);margin-bottom:10px}
+.about-map-card p{font-size:14px;font-weight:300;line-height:1.8;color:var(--text-body);margin-bottom:10px}
+.about-map-card p:last-child{margin-bottom:0}
+.steps-list{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.step-item{display:flex;gap:12px;align-items:flex-start}
+.step-num{width:26px;height:26px;border-radius:50%;background:var(--berry);color:white;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.step-text{font-size:14px;font-weight:300;line-height:1.7;color:var(--text-body)}
+.step-text strong{font-weight:600;color:var(--text-dark)}
+.proficiency-glance{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.pgl-item{background:var(--cream-light);border:1px solid var(--cream);border-radius:9px;padding:12px;text-align:center}
+.pgl-score{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--berry);line-height:1}
+.pgl-level{font-size:11px;font-weight:700;color:var(--text-dark);margin:4px 0 3px}
+.pgl-desc{font-size:11px;font-weight:300;color:var(--taupe);line-height:1.4}
+
+/* Domain Table */
+.domains-table-card{background:var(--white);border:1px solid var(--cream);border-radius:14px;padding:24px;margin-bottom:24px;overflow-x:auto}
+.domains-table-card h3{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;color:var(--berry);margin-bottom:16px}
+.domains-table{width:100%;border-collapse:collapse}
+.domains-table th{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--taupe);padding:8px 10px;text-align:left;border-bottom:2px solid var(--cream)}
+.domains-table td{padding:8px 10px;border-bottom:1px solid var(--cream-light);font-size:13px;color:var(--text-body);vertical-align:middle}
+.domains-table tr:last-child td{border-bottom:none}
+.domains-table .d-num{font-weight:700;color:var(--berry);width:28px}
+.domains-table .d-pillar{font-size:11px;color:var(--taupe-light)}
+
+/* Domain Assessment Cards */
+.domain-card{background:var(--white);border:1px solid var(--cream);border-radius:14px;margin-bottom:14px;overflow:hidden}
+.domain-card-header{padding:16px 20px;display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none;transition:background 0.15s}
+.domain-card-header:hover{background:var(--cream-light)}
+.domain-num-badge{background:var(--berry);color:white;font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.domain-header-text{flex:1;min-width:0}
+.domain-name{font-size:15px;font-weight:600;color:var(--text-dark)}
+.domain-pillar-tag{font-size:11px;font-weight:400;color:var(--taupe);font-style:italic}
+.domain-score-preview{display:flex;gap:8px;align-items:center;flex-shrink:0}
+.score-chip{background:var(--cream-light);border:1px solid var(--cream);border-radius:6px;padding:3px 10px;font-size:12px;font-weight:600;color:var(--text-body);min-width:52px;text-align:center}
+.score-chip.has-score{background:var(--berry);border-color:var(--berry);color:white}
+.domain-body{display:none;padding:0 20px 20px;border-top:1px solid var(--cream)}
+.domain-card.open .domain-body{display:block}
+.domain-card.open .chevron{transform:rotate(180deg)}
+
+.domain-def{background:var(--cream-light);border-radius:9px;padding:14px 16px;margin:16px 0}
+.domain-def .def-label{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--berry);margin-bottom:5px}
+.domain-def p{font-size:14px;font-weight:300;line-height:1.7;color:var(--text-body)}
+.indicators-list{list-style:none;display:flex;flex-direction:column;gap:5px;margin-bottom:16px}
+.indicators-list li{display:flex;gap:8px;font-size:13px;font-weight:300;line-height:1.6;color:var(--text-body)}
+.indicators-list li::before{content:'•';color:var(--berry);font-weight:700;flex-shrink:0}
+
+.proficiency-levels{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.level-card{border:2px solid var(--cream);border-radius:9px;padding:12px;cursor:pointer;transition:all 0.18s;position:relative}
+.level-card:hover{border-color:var(--berry-light)}
+.level-card.selected-pre{border-color:var(--berry);background:rgba(132,58,88,0.04)}
+.level-card.selected-post{border-color:var(--green);background:rgba(58,107,74,0.04)}
+.level-card.selected-both{border-color:var(--berry);background:rgba(132,58,88,0.04);outline:3px solid var(--green);outline-offset:2px}
+.level-header{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.level-num{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--berry);line-height:1}
+.level-name{font-size:12px;font-weight:700;color:var(--text-dark)}
+.level-text{font-size:12px;font-weight:300;line-height:1.6;color:var(--text-body)}
+.level-sel-indicator{position:absolute;top:8px;right:8px;display:flex;gap:3px}
+.sel-dot{width:8px;height:8px;border-radius:50%}
+.sel-dot.pre{background:var(--berry)}
+.sel-dot.post{background:var(--green)}
+
+.scoring-section{background:var(--cream-light);border-radius:10px;padding:16px;margin-bottom:16px}
+.scoring-row{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:12px}
+.score-group{display:flex;flex-direction:column;gap:4px;flex:1;min-width:100px}
+.score-group label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--taupe)}
+.score-select{border:1px solid var(--cream);border-radius:8px;padding:8px 10px;font-family:'Jost',sans-serif;font-size:14px;font-weight:600;color:var(--text-dark);background:white;outline:none;cursor:pointer;width:100%;transition:border-color 0.2s}
+.score-select:focus{border-color:var(--berry)}
+.delta-display{background:white;border:1px solid var(--cream);border-radius:8px;padding:8px 10px;font-size:14px;font-weight:700;color:var(--green);min-width:70px;text-align:center;align-self:flex-end}
+.tendency-row{display:flex;gap:8px;flex-wrap:wrap}
+.tendency-btn{padding:7px 14px;border-radius:20px;border:1.5px solid var(--cream);background:white;font-family:'Jost',sans-serif;font-size:12px;font-weight:600;color:var(--taupe);cursor:pointer;transition:all 0.18s;letter-spacing:0.5px}
+.tendency-btn:hover{border-color:var(--berry-light);color:var(--berry)}
+.tendency-btn.selected{border-color:var(--berry);background:var(--berry);color:white}
+.tendency-btn.selected.ge{border-color:var(--taupe);background:var(--taupe)}
+.tendency-btn.selected.neutral{border-color:var(--taupe-light);background:var(--taupe-light)}
+
+/* Scoring Summary */
+.summary-card{background:var(--white);border:1px solid var(--cream);border-radius:14px;padding:24px;margin-bottom:24px}
+.summary-card h3{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;color:var(--berry);margin-bottom:16px}
+.summary-table{width:100%;border-collapse:collapse}
+.summary-table th{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--taupe);padding:8px 10px;text-align:left;border-bottom:2px solid var(--cream)}
+.summary-table td{padding:9px 10px;border-bottom:1px solid var(--cream-light);font-size:13px;color:var(--text-body);vertical-align:middle}
+.summary-table tr.total-row td{font-weight:700;color:var(--text-dark);border-top:2px solid var(--cream);border-bottom:none}
+.summary-table .tend-badge{font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;letter-spacing:0.5px}
+.tend-nt{background:rgba(132,58,88,0.1);color:var(--berry)}
+.tend-ge{background:rgba(154,115,100,0.12);color:var(--taupe)}
+.tend-n{background:var(--cream-light);color:var(--taupe-light)}
+.delta-pos{color:var(--green);font-weight:700}
+.delta-zero{color:var(--taupe-light)}
+.summary-key{font-size:12px;color:var(--taupe-light);margin-top:8px}
+
+/* Reflection */
+.reflection-card{background:var(--white);border:1px solid var(--cream);border-radius:14px;padding:24px;margin-bottom:24px}
+.reflection-card h3{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;color:var(--berry);margin-bottom:16px}
+.reflection-prompt{margin-bottom:16px}
+.reflection-prompt .rp-num{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--berry);margin-bottom:6px}
+.reflection-prompt p{font-size:14px;font-weight:300;line-height:1.7;color:var(--text-body);margin-bottom:8px}
+.reflection-prompt textarea{width:100%;border:1px solid var(--cream);border-radius:8px;padding:10px 13px;font-family:'Jost',sans-serif;font-size:13px;font-weight:300;color:var(--text-dark);background:var(--bg-page);resize:vertical;min-height:80px;outline:none;transition:border-color 0.2s;line-height:1.6}
+.reflection-prompt textarea:focus{border-color:var(--berry)}
+
+/* Poise Profiles */
+.profiles-card{background:var(--white);border:1px solid var(--cream);border-radius:14px;padding:24px;margin-bottom:24px}
+.profiles-card h3{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;color:var(--berry);margin-bottom:6px}
+.profiles-intro{font-size:14px;font-weight:300;line-height:1.7;color:var(--text-body);margin-bottom:18px}
+.profiles-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.profile-card{border:1.5px solid var(--cream);border-radius:10px;padding:16px}
+.profile-name{font-size:14px;font-weight:700;color:var(--text-dark);margin-bottom:3px}
+.profile-trigger{font-size:11px;font-weight:500;color:var(--berry);letter-spacing:0.5px;margin-bottom:10px}
+.profile-block-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--taupe);margin-bottom:4px}
+.profile-text{font-size:13px;font-weight:300;line-height:1.6;color:var(--text-body);margin-bottom:10px}
+.profile-text:last-child{margin-bottom:0}
+.profile-card.highlighted{border-color:var(--berry);background:rgba(132,58,88,0.02)}
+.profile-match-badge{display:inline-flex;align-items:center;gap:4px;background:var(--berry);color:white;font-size:10px;font-weight:700;letter-spacing:1px;padding:2px 8px;border-radius:10px;margin-bottom:8px;text-transform:uppercase}
+
+/* ═══ MODALS ═══ */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(46,26,36,0.5);z-index:500;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{display:flex}
+.modal{background:white;border-radius:16px;padding:28px;max-width:500px;width:100%;position:relative;box-shadow:0 20px 60px rgba(0,0,0,0.2)}
+.modal h3{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:var(--berry);margin-bottom:6px}
+.modal p{font-size:14px;font-weight:300;line-height:1.7;color:var(--text-body);margin-bottom:14px}
+.modal ol{padding-left:18px;display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+.modal ol li{font-size:14px;font-weight:300;line-height:1.6;color:var(--text-body)}
+.modal ol li strong{font-weight:600;color:var(--text-dark)}
+.modal ol li code{background:var(--cream-light);padding:1px 5px;border-radius:4px;font-size:13px}
+.modal-close{position:absolute;top:14px;right:14px;background:none;border:none;cursor:pointer;color:var(--taupe-light);font-size:22px;line-height:1;padding:4px}
+.modal-close:hover{color:var(--text-dark)}
+.modal-actions{display:flex;gap:8px;flex-wrap:wrap}
+.modal-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:8px;font-family:'Jost',sans-serif;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all 0.18s;text-decoration:none}
+.modal-btn.primary{background:var(--berry);color:white}
+.modal-btn.primary:hover{background:var(--berry-dark)}
+.modal-btn.ghost{background:white;color:var(--text-body);border:1.5px solid var(--cream)}
+.modal-btn.ghost:hover{border-color:var(--taupe-light)}
+.modal-note{font-size:12px;color:var(--taupe-light);margin-top:10px;line-height:1.6;font-style:italic}
+
+/* ═══ TOAST ═══ */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--text-dark);color:white;font-size:13px;font-weight:500;padding:10px 22px;border-radius:30px;opacity:0;transition:all 0.3s;pointer-events:none;z-index:9999;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ═══ RADAR CHART ═══ */
+.radar-card{background:var(--white);border:1px solid var(--cream);border-radius:14px;padding:24px;margin-bottom:24px}
+.radar-card h3{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;color:var(--berry);margin-bottom:4px}
+.radar-sub{font-size:13px;font-weight:300;color:var(--taupe);margin-bottom:16px}
+.radar-wrap{max-width:360px;margin:0 auto}
+.radar-legend{display:flex;gap:16px;justify-content:center;margin-top:10px}
+.radar-legend-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-body)}
+.radar-dot{width:10px;height:10px;border-radius:50%}
+
+@media(max-width:600px){
+  .page-header h1,.map-header h1{font-size:34px}
+  .participant-fields{grid-template-columns:1fr}
+  .proficiency-levels{grid-template-columns:1fr}
+  .profiles-grid{grid-template-columns:1fr}
+  .proficiency-glance{grid-template-columns:repeat(2,1fr)}
+  .nav-tab{padding:0 10px;font-size:10px;letter-spacing:1px}
+  .nav-title{font-size:16px}
+  .nav-right{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ TOP NAV ═══════════════ -->
+<nav class="top-nav">
+  <div class="nav-left">
+    <button class="hamburger" id="hamburgerBtn" onclick="toggleDrawer()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-title">Next <em>Level</em></div>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('p1',this)">Program Overview</button>
+    <button class="nav-tab" onclick="showPage('p2',this)">Proficiency Map</button>
+  </div>
+  <div class="nav-right">
+    <button class="nav-export-btn" onclick="downloadHTML()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Save Workbook
+    </button>
+    <button class="nav-export-btn" onclick="copyHTML()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      Copy HTML
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════════════ DRAWER ═══════════════ -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-header">
+    <div class="drawer-logo">Next <em>Level</em></div>
+    <div class="drawer-sub">Leadership Workbook</div>
+    <button class="drawer-close" onclick="toggleDrawer()">×</button>
+  </div>
+  <div class="drawer-body">
+    <div class="drawer-section-label">Program Overview</div>
+    <button class="drawer-link" onclick="showPage('p1');navTo('intro');toggleDrawer()">About This Program</button>
+    <button class="drawer-link" onclick="showPage('p1');navTo('session-0');toggleDrawer()">Session 0 — Kickoff <span class="dl-badge">Apr 29</span></button>
+    <button class="drawer-link" onclick="showPage('p1');navTo('session-1');toggleDrawer()">Session 1 — Strategic Thinking <span class="dl-badge">May 6</span></button>
+    <button class="drawer-link" onclick="showPage('p1');navTo('session-2');toggleDrawer()">Session 2 — Executive Comm. <span class="dl-badge">May 13</span></button>
+    <button class="drawer-link" onclick="showPage('p1');navTo('session-3');toggleDrawer()">Session 3 — Influence <span class="dl-badge">May 27</span></button>
+    <button class="drawer-link" onclick="showPage('p1');navTo('session-4');toggleDrawer()">Session 4 — Resistance <span class="dl-badge">Jun 10</span></button>
+    <button class="drawer-link" onclick="showPage('p1');navTo('session-5');toggleDrawer()">Session 5 — Data Fluency <span class="dl-badge">Jun 24</span></button>
+    <button class="drawer-link" onclick="showPage('p1');navTo('session-6');toggleDrawer()">Session 6 — Integration <span class="dl-badge">Jul 15</span></button>
+    <button class="drawer-link" onclick="showPage('p1');navTo('session-close');toggleDrawer()">Program Close <span class="dl-badge">Jul 29</span></button>
+    <button class="drawer-link" onclick="showPage('p1');navTo('portfolio');toggleDrawer()">Portfolio Tracker</button>
+    <div class="drawer-divider"></div>
+    <div class="drawer-section-label">Proficiency Map</div>
+    <button class="drawer-link" onclick="showPage('p2');navTo('map-about');toggleDrawer()">About This Map</button>
+    <button class="drawer-link" onclick="showPage('p2');navTo('map-d1');toggleDrawer()">Domain 1 — Strategic Clarity</button>
+    <button class="drawer-link" onclick="showPage('p2');navTo('map-d2');toggleDrawer()">Domain 2 — Exec Communication</button>
+    <button class="drawer-link" onclick="showPage('p2');navTo('map-d3');toggleDrawer()">Domain 3 — Influence w/o Authority</button>
+    <button class="drawer-link" onclick="showPage('p2');navTo('map-d4');toggleDrawer()">Domain 4 — Conflict Navigation</button>
+    <button class="drawer-link" onclick="showPage('p2');navTo('map-d5');toggleDrawer()">Domain 5 — Data Fluency</button>
+    <button class="drawer-link" onclick="showPage('p2');navTo('map-d6');toggleDrawer()">Domain 6 — Developing Others</button>
+    <button class="drawer-link" onclick="showPage('p2');navTo('map-d7');toggleDrawer()">Domain 7 — Executive Poise</button>
+    <button class="drawer-link" onclick="showPage('p2');navTo('map-summary');toggleDrawer()">Scoring Summary</button>
+    <button class="drawer-link" onclick="showPage('p2');navTo('map-profiles');toggleDrawer()">Poise Profiles</button>
+    <div class="drawer-divider"></div>
+    <div class="drawer-section-label">Save &amp; Export</div>
+  </div>
+  <div class="drawer-footer">
+    <div class="drawer-export-row">
+      <button class="drawer-exp-btn primary" onclick="downloadHTML();toggleDrawer()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download .html (Save Workbook)
+      </button>
+      <button class="drawer-exp-btn" onclick="copyHTML();toggleDrawer()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        Copy Full HTML
+      </button>
+      <button class="drawer-exp-btn" onclick="showModal('googleModal');toggleDrawer()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Save to Google Doc
+      </button>
+      <button class="drawer-exp-btn" onclick="showModal('wordModal');toggleDrawer()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        Open in Word
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ TOAST ═══════════════ -->
+<div class="toast" id="toast"></div>
+
+<!-- ═══════════════════════════════════════
+     PAGE 1 — PROGRAM OVERVIEW
+═══════════════════════════════════════ -->
+<div class="page active" id="p1">
+
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-inner">
+      <span class="progress-label">Pre-Reading Progress</span>
+      <div class="bar-track"><div class="bar-fill" id="p1ProgressFill"></div></div>
+      <span class="progress-pct" id="p1ProgressPct">0%</span>
+    </div>
+  </div>
+
+  <div class="page-header">
+    <div class="page-header-inner">
+      <div class="eyebrow">Collective Coaching × Dynamic Practice Solutions</div>
+      <h1>Next <em>Level</em></h1>
+      <p class="page-header-sub">Level 2: Project Ownership &amp; Executive Influence. Review each section before your session to arrive prepared and ready to lead.</p>
+      <div class="header-meta">
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div id="intro"></div>
+    <div class="intro-card">
+      <h2>About This Program</h2>
+      <p>Next Level is a structured, six-session leadership development experience designed for clinicians who have transitioned into non-clinical or management roles and are ready to operate at the next tier of organizational influence. Where Level 1 focused on making the transition, <strong>Level 2 focuses on performing at the top of it.</strong></p>
+      <p>Every session follows the same pattern: a practical framework is introduced, applied live in a structured scenario, refined through peer and facilitator feedback, and closed with a tangible output you keep and use.</p>
+      <div class="core-belief">"Your clinical skills have direct application to broad areas of business. This program provides you with the vocabulary, practical experience, and confidence to translate those skills into strategic business outcomes that are highly sought after."</div>
+    </div>
+
+    <!-- SESSION 0 -->
+    <div id="session-0"></div>
+    <div class="session-card" id="sc-0">
+      <div class="session-header" onclick="toggleSession('sc-0')">
+        <div class="session-date-badge">Apr 29</div>
+        <div class="session-number">Session 0</div>
+        <div class="session-title-wrap">
+          <div class="session-title">Kickoff &amp; Launch <span class="upcoming-badge">Up Next</span></div>
+          <div class="session-theme">Setting Ourselves Up for Success</div>
+        </div>
+        <div class="session-actions">
+          <button class="check-btn" id="rb-0" onclick="toggleRead('rb-0',event)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></button>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="session-body">
+        <div class="session-divider"></div>
+        <div class="review-label">Pre-Session Review</div>
+        <div class="content-block"><h4>What to Expect</h4><p>This orientation session establishes your foundation. You'll meet your cohort, understand the Performance Laboratory model, and clarify how your background connects directly to business leadership. Come ready to reflect on your current role and what "next level" means to you specifically.</p></div>
+        <div class="content-block"><h4>The Program Model</h4><p>Six focused sessions run bi-weekly over 12 weeks. Each session: framework introduced → applied live → refined through peer/facilitator feedback → tangible output you keep. Low-stakes practice before high-stakes performance.</p></div>
+        
+        <div class="reviewed-row"><label><input type="checkbox" class="review-checkbox" id="chk-0" onchange="updateP1Progress()"> I've reviewed this section and I'm ready for Kickoff</label><div class="review-date">Apr 29, 2026</div></div>
+      </div>
+    </div>
+
+    <!-- SESSION 1 -->
+    <div id="session-1"></div>
+    <div class="session-card" id="sc-1">
+      <div class="session-header" onclick="toggleSession('sc-1')">
+        <div class="session-date-badge">May 6</div>
+        <div class="session-number">Session 1</div>
+        <div class="session-title-wrap">
+          <div class="session-title">Strategic Thinking &amp; Decision-Making</div>
+          <div class="session-theme">Moving from Task Execution to Executive Framing</div>
+        </div>
+        <div class="session-actions">
+          <button class="check-btn" id="rb-1" onclick="toggleRead('rb-1',event)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></button>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="session-body">
+        <div class="session-divider"></div>
+        <div class="review-label">Pre-Session Review — Pillar 1</div>
+        <div class="content-block"><h4>Session Focus</h4><p>How leaders prioritize, frame decisions, and act with minimal information. This session closes the gap between clinical instinct and the structured tradeoff framing that organizational leadership responds to and trusts.</p></div>
+        <div class="content-block"><h4>Skills You'll Practice</h4><div class="skills-grid"><span class="skill-tag">Identifying real decision leverage</span><span class="skill-tag">Framing impacts &amp; dependencies</span><span class="skill-tag">Recommending action</span><span class="skill-tag">Structuring decisions for execs</span></div></div>
+        <div class="content-block"><h4>What You'll Do in Session</h4><p>Live scenario analysis using real-world situations drawn from across your cohort. A 3-minute strategic recommendation exercise with structured peer feedback.</p></div>
+        <div class="content-block"><h4>Your Outputs</h4><ul class="outputs-list"><li>Strategic framing template, role-specific</li><li>Personal insight map: decision strengths and documented blind spots</li></ul></div>
+        <div class="impact-block"><div class="impact-label">The Clinical Connection</div><p>Clinicians are trained to assess, triage, and prioritize under pressure — that skill is directly transferable to business decision-making, simply with a different vocabulary.</p></div>
+        <div class="reviewed-row"><label><input type="checkbox" class="review-checkbox" id="chk-1" onchange="updateP1Progress()"> I've reviewed Pillar 1 and I'm ready for Session 1</label><div class="review-date">May 6, 2026</div></div>
+      </div>
+    </div>
+
+    <!-- SESSION 2 -->
+    <div id="session-2"></div>
+    <div class="session-card" id="sc-2">
+      <div class="session-header" onclick="toggleSession('sc-2')">
+        <div class="session-date-badge">May 13</div>
+        <div class="session-number">Session 2</div>
+        <div class="session-title-wrap">
+          <div class="session-title">Executive Communication &amp; Advocacy</div>
+          <div class="session-theme">Translating Expertise into Executive Language</div>
+        </div>
+        <div class="session-actions">
+          <button class="check-btn" id="rb-2" onclick="toggleRead('rb-2',event)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></button>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="session-body">
+        <div class="session-divider"></div>
+        <div class="review-label">Pre-Session Review — Pillar 2</div>
+        <div class="content-block"><h4>Session Focus</h4><p>Communicating ideas in ways that resonate with leadership, regardless of role or audience. The key shift: compressing your narrative, sequencing it differently, and anchoring it to organizational outcomes.</p></div>
+        <div class="content-block"><h4>The CAOI Framework</h4><p>This session centers on: <strong>Context → Action → Outcome → Impact</strong>. CAOI builds on your existing mental organizational framework — the same clinical reasoning pattern expressed in the language executives engage with and respond to.</p></div>
+        <div class="content-block"><h4>Skills You'll Practice</h4><div class="skills-grid"><span class="skill-tag">CAOI Framework</span><span class="skill-tag">90-Second Advocacy Pitch</span><span class="skill-tag">Executive brevity &amp; clarity</span><span class="skill-tag">Clinical-to-business translation</span></div></div>
+        <div class="content-block"><h4>Your Outputs</h4><ul class="outputs-list"><li>Polished 90-second executive pitch, refined and ready for actual use</li><li>Executive communication template customized to your role</li><li>Documented awareness of personal clarity gaps</li></ul></div>
+        <div class="impact-block"><div class="impact-label">The Clinical Connection</div><p>Clinicians are often detail-oriented and specific — highly valuable in patient care, but that narrative needs to be compressed and sequenced differently when speaking to executives.</p></div>
+        <div class="reviewed-row"><label><input type="checkbox" class="review-checkbox" id="chk-2" onchange="updateP1Progress()"> I've reviewed Pillar 2 and I'm ready for Session 2</label><div class="review-date">May 13, 2026</div></div>
+      </div>
+    </div>
+
+    <!-- SESSION 3 -->
+    <div id="session-3"></div>
+    <div class="session-card" id="sc-3">
+      <div class="session-header" onclick="toggleSession('sc-3')">
+        <div class="session-date-badge">May 27</div>
+        <div class="session-number">Session 3</div>
+        <div class="session-title-wrap">
+          <div class="session-title">Influence &amp; Organizational Dynamics</div>
+          <div class="session-theme">Leading in Any Setting, Regardless of Title</div>
+        </div>
+        <div class="session-actions">
+          <button class="check-btn" id="rb-3" onclick="toggleRead('rb-3',event)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></button>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="session-body">
+        <div class="session-divider"></div>
+        <div class="review-label">Pre-Session Review — Pillar 3</div>
+        <div class="content-block"><h4>Session Focus</h4><p>Navigating cross-functional dynamics and influencing across organizational structures — learning who to move, in what order, and why, without relying on positional authority.</p></div>
+        <div class="content-block"><h4>Skills You'll Practice</h4><div class="skills-grid"><span class="skill-tag">Stakeholder mapping</span><span class="skill-tag">Influence sequencing</span><span class="skill-tag">Mutual gains framing</span><span class="skill-tag">Conflict navigation without escalation</span></div></div>
+        <div class="content-block"><h4>Your Outputs</h4><ul class="outputs-list"><li>Stakeholder influence map built for your actual organizational context</li><li>Influence planning template</li><li>Refined advocacy approach grounded in organizational priorities</li></ul></div>
+        <div class="impact-block"><div class="impact-label">The Clinical Connection</div><p>Clinical professionals navigate complex stakeholder environments constantly — patients, caregivers, physicians, payers, insurers, administrators. Each requires different influence that maps directly to organizational dynamics.</p></div>
+        <div class="reviewed-row"><label><input type="checkbox" class="review-checkbox" id="chk-3" onchange="updateP1Progress()"> I've reviewed Pillar 3 and I'm ready for Session 3</label><div class="review-date">May 27, 2026</div></div>
+      </div>
+    </div>
+
+    <!-- SESSION 4 -->
+    <div id="session-4"></div>
+    <div class="session-card" id="sc-4">
+      <div class="session-header" onclick="toggleSession('sc-4')">
+        <div class="session-date-badge">Jun 10</div>
+        <div class="session-number">Session 4</div>
+        <div class="session-title-wrap">
+          <div class="session-title">Leading Projects Through Resistance</div>
+          <div class="session-theme">Managing Change Like a Pro</div>
+        </div>
+        <div class="session-actions">
+          <button class="check-btn" id="rb-4" onclick="toggleRead('rb-4',event)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></button>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="session-body">
+        <div class="session-divider"></div>
+        <div class="review-label">Pre-Session Review — Pillar 4</div>
+        <div class="content-block"><h4>Session Focus</h4><p>How to lead initiatives through friction, misalignment, and resistance. This pillar teaches emotional regulation and structured communication when the stakes are professional, not clinical.</p></div>
+        <div class="content-block"><h4>Skills You'll Practice</h4><div class="skills-grid"><span class="skill-tag">Constructive conflict framing</span><span class="skill-tag">Structured update communication</span><span class="skill-tag">Managing pushback</span><span class="skill-tag">Emotional neutrality as a skill</span><span class="skill-tag">Coaching over correcting</span></div></div>
+        <div class="content-block"><h4>Your Outputs</h4><ul class="outputs-list"><li>Change conversation framework adapted to your specific work environment</li><li>Documented increase in confidence and language fluency when handling pushback</li></ul></div>
+        <div class="impact-block"><div class="impact-label">The Clinical Connection</div><p>Clinicians navigate resistance constantly — non-compliance, care plan pushback, family conflicts, insurance denials. Empathy throughout resistance is a hallmark of executives.</p></div>
+        <div class="reviewed-row"><label><input type="checkbox" class="review-checkbox" id="chk-4" onchange="updateP1Progress()"> I've reviewed Pillar 4 and I'm ready for Session 4</label><div class="review-date">Jun 10, 2026</div></div>
+      </div>
+    </div>
+
+    <!-- SESSION 5 -->
+    <div id="session-5"></div>
+    <div class="session-card" id="sc-5">
+      <div class="session-header" onclick="toggleSession('sc-5')">
+        <div class="session-date-badge">Jun 24</div>
+        <div class="session-number">Session 5</div>
+        <div class="session-title-wrap">
+          <div class="session-title">Data Fluency &amp; Impact Communication</div>
+          <div class="session-theme">Advocating with Metrics and Executive Storytelling</div>
+        </div>
+        <div class="session-actions">
+          <button class="check-btn" id="rb-5" onclick="toggleRead('rb-5',event)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></button>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="session-body">
+        <div class="session-divider"></div>
+        <div class="review-label">Pre-Session Review — Pillar 5</div>
+        <div class="content-block"><h4>Session Focus</h4><p>Building fluency in financial and operational metrics as an advocacy and influence tool. The challenge isn't showing data — it's learning to present it in the language of business impact.</p></div>
+        <div class="content-block"><h4>Skills You'll Practice</h4><div class="skills-grid"><span class="skill-tag">Reading P&amp;L structures</span><span class="skill-tag">Identifying role-specific KPIs</span><span class="skill-tag">Translating work to measurable impact</span><span class="skill-tag">Tying narratives to financial goals</span></div></div>
+        <div class="content-block"><h4>Your Outputs</h4><ul class="outputs-list"><li>Metrics-backed advocacy story grounded in real data from your role</li><li>KPI selection framework tailored to your specific role and function</li><li>Documented increase in comfort and fluency with financial language</li></ul></div>
+        <div class="impact-block"><div class="impact-label">The Clinical Connection</div><p>Clinical documentation is one of the most rigorous data-recording disciplines in any profession. The challenge is presenting data in the language of business impact.</p></div>
+        <div class="reviewed-row"><label><input type="checkbox" class="review-checkbox" id="chk-5" onchange="updateP1Progress()"> I've reviewed Pillar 5 and I'm ready for Session 5</label><div class="review-date">Jun 24, 2026</div></div>
+      </div>
+    </div>
+
+    <!-- HOLIDAY -->
+    <div class="holiday-card">
+      <div class="holiday-icon">🇺🇸</div>
+      <div class="holiday-text">
+        <div class="holiday-date">Jul 3, 2026</div>
+        <div class="holiday-name">Holiday Week — No Session</div>
+        <div class="holiday-note">Enjoy the long weekend. Use the time to review your notes and artifacts from Sessions 1–5.</div>
+      </div>
+    </div>
+
+    <!-- SESSION 6 -->
+    <div id="session-6"></div>
+    <div class="session-card" id="sc-6">
+      <div class="session-header" onclick="toggleSession('sc-6')">
+        <div class="session-date-badge">Jul 15</div>
+        <div class="session-number">Session 6</div>
+        <div class="session-title-wrap">
+          <div class="session-title">Integration &amp; Executive Positioning</div>
+          <div class="session-theme">Leadership Discovery &amp; Positioning Capstone</div>
+        </div>
+        <div class="session-actions">
+          <button class="check-btn" id="rb-6" onclick="toggleRead('rb-6',event)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></button>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="session-body">
+        <div class="session-divider"></div>
+        <div class="review-label">Pre-Session Review — Capstone</div>
+        <div class="content-block"><h4>What This Session Is</h4><p>The capstone of the program. This session integrates all five pillars into a cohesive leadership identity. You'll articulate where you've grown, what gaps remain, and what your next-level development path looks like.</p></div>
+        <div class="content-block"><h4>Come Prepared to Reflect On</h4><div class="skills-grid"><span class="skill-tag">Your strategic framing template</span><span class="skill-tag">Your 90-second pitch</span><span class="skill-tag">Your stakeholder map</span><span class="skill-tag">Your change conversation framework</span><span class="skill-tag">Your metrics-backed story</span></div></div>
+        <div class="content-block"><h4>Your Final Outputs</h4><ul class="outputs-list"><li>Leadership Proficiency Map showing measurable before-and-after growth</li><li>Executive Positioning Summary defining your next-level development path</li></ul></div>
+        <div class="reviewed-row"><label><input type="checkbox" class="review-checkbox" id="chk-6" onchange="updateP1Progress()"> I've reviewed all pillars and I'm ready for the Capstone</label><div class="review-date">Jul 15, 2026</div></div>
+      </div>
+    </div>
+
+    <!-- CLOSE -->
+    <div id="session-close"></div>
+    <div class="session-card" id="sc-close">
+      <div class="session-header" onclick="toggleSession('sc-close')">
+        <div class="session-date-badge" style="background:var(--taupe)">Jul 29</div>
+        <div class="session-number">Closing</div>
+        <div class="session-title-wrap">
+          <div class="session-title">Program Close</div>
+          <div class="session-theme">Wrap Up, Review &amp; Testimonials</div>
+        </div>
+        <div class="session-actions">
+          <button class="check-btn" id="rb-close" onclick="toggleRead('rb-close',event)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></button>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="session-body">
+        <div class="session-divider"></div>
+        <div class="review-label">Final Session</div>
+        <div class="content-block"><h4>The Close</h4><p>Celebrate the work, share what's changed, and capture your story. Participants complete this program empowered by repetition, emboldened by peer feedback, and equipped to lead Monday morning.</p></div>
+        <div class="reviewed-row"><label><input type="checkbox" class="review-checkbox" id="chk-close" onchange="updateP1Progress()"> I've completed the program — ready for Program Close</label><div class="review-date">Jul 29, 2026</div></div>
+      </div>
+    </div>
+
+    <!-- PORTFOLIO -->
+    <div id="portfolio"></div>
+    <div class="portfolio-section">
+      <h3>Your Leadership Portfolio</h3>
+      <p class="port-sub">Track the artifacts you build across all six sessions. Check each one as you complete it.</p>
+      <div class="portfolio-list">
+        <div class="port-item"><input type="checkbox" class="port-check" id="port-1" onchange="updateP1Progress()"><label for="port-1">Strategic framing template — role specific</label></div>
+        <div class="port-item"><input type="checkbox" class="port-check" id="port-2" onchange="updateP1Progress()"><label for="port-2">Polished 90-second executive advocacy pitch</label></div>
+        <div class="port-item"><input type="checkbox" class="port-check" id="port-3" onchange="updateP1Progress()"><label for="port-3">Stakeholder influence map — your actual org context</label></div>
+        <div class="port-item"><input type="checkbox" class="port-check" id="port-4" onchange="updateP1Progress()"><label for="port-4">Change conversation framework — adapted to your environment</label></div>
+        <div class="port-item"><input type="checkbox" class="port-check" id="port-5" onchange="updateP1Progress()"><label for="port-5">Metrics-backed advocacy story grounded in your role's KPIs</label></div>
+        <div class="port-item"><input type="checkbox" class="port-check" id="port-6" onchange="updateP1Progress()"><label for="port-6">Leadership Proficiency Map — before &amp; after growth</label></div>
+        <div class="port-item"><input type="checkbox" class="port-check" id="port-7" onchange="updateP1Progress()"><label for="port-7">Executive Positioning Summary — next-level development path</label></div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      <strong>Dynamic Practice Solutions × Collective Coaching</strong><br>
+      info@dynamicpracticesolutions.com · dynamicpracticesolutions.com · collectivecoaching.com
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PAGE 2 — LEADERSHIP PROFICIENCY MAP
+═══════════════════════════════════════ -->
+<div class="page" id="p2">
+
+  <div class="map-header">
+    <div class="map-header-inner">
+      <div class="eyebrow">Next Level · Level 2 Leadership Development Program</div>
+      <h1>Leadership <em>Proficiency Map</em></h1>
+      <p class="map-header-sub">Executive Leadership Assessment Framework — A Collective Coaching &amp; Dynamic Practice Solutions Collaboration</p>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <!-- Participant Info -->
+    <div class="participant-card">
+      <h3>Participant Information</h3>
+      <div class="participant-fields">
+        <div class="field-group"><label>Participant Name</label><input type="text" id="pName" placeholder="Your name" oninput="saveState()"></div>
+        <div class="field-group"><label>Program Start Date</label><input type="text" id="pStart" placeholder="April 29, 2026" oninput="saveState()"></div>
+        <div class="field-group"><label>Cohort</label><input type="text" id="pCohort" placeholder="Cohort name" oninput="saveState()"></div>
+      </div>
+    </div>
+
+    <!-- About -->
+    <div id="map-about"></div>
+    <div class="about-map-card">
+      <h3>About This Map</h3>
+      <p>The DPS Leadership Proficiency Map is a structured self-assessment designed for professionals building executive influence. It is designed less as a performance evaluation and more as <strong>a mirror.</strong></p>
+      <p>It is completed twice: once at program kickoff to establish a clear baseline, and again at program close to capture measurable growth. The gap between those two data points is the most concrete evidence of your development and the foundation for your Executive Positioning Summary.</p>
+      <p>Equally important to the scores themselves is the <strong>Tendency Marker</strong>. For each domain, you will indicate whether that area feels like a natural strength, a growth edge, or neutral ground.</p>
+
+      <div class="steps-list">
+        <div class="step-item"><div class="step-num">1</div><div class="step-text"><strong>Read the domain definition and the four behavioral indicators.</strong> Sit with them before rating yourself.</div></div>
+        <div class="step-item"><div class="step-num">2</div><div class="step-text"><strong>Read each proficiency level description carefully.</strong> Select the level that most accurately reflects your current, consistent behavior — not your aspirational behavior or your best day.</div></div>
+        <div class="step-item"><div class="step-num">3</div><div class="step-text"><strong>Mark your Tendency:</strong> Natural Tendency (this comes easily to me), Growth Edge (this requires deliberate effort), or Neutral (somewhere in between).</div></div>
+        <div class="step-item"><div class="step-num">4</div><div class="step-text"><strong>Record your Pre-Program Score.</strong> At program close, re-assess and record your Post-Program Score. The delta is your evidence of growth.</div></div>
+      </div>
+
+      <div style="margin-top:6px;font-size:13px;font-weight:600;color:var(--taupe);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px">Proficiency Levels at a Glance</div>
+      <div class="proficiency-glance">
+        <div class="pgl-item"><div class="pgl-score">1</div><div class="pgl-level">Emerging</div><div class="pgl-desc">Rarely visible without external cues or support.</div></div>
+        <div class="pgl-item"><div class="pgl-score">2</div><div class="pgl-level">Developing</div><div class="pgl-desc">Present but inconsistent. Awareness is growing.</div></div>
+        <div class="pgl-item"><div class="pgl-score">3</div><div class="pgl-level">Proficient</div><div class="pgl-desc">Reliable and intentional. Others begin to seek this out.</div></div>
+        <div class="pgl-item"><div class="pgl-score">4</div><div class="pgl-level">Distinguished</div><div class="pgl-desc">A signature strength. Recognized and teachable.</div></div>
+      </div>
+    </div>
+
+    <!-- Domain Cards -->
+    <div id="map-d1"></div>
+    <div class="domain-card" id="dc-1">
+      <div class="domain-card-header" onclick="toggleDomain('dc-1')">
+        <div class="domain-num-badge">1</div>
+        <div class="domain-header-text">
+          <div class="domain-name">Strategic Clarity</div>
+          <div class="domain-pillar-tag">Pillar 1: Strategic Thinking &amp; Decision-Making</div>
+        </div>
+        <div class="domain-score-preview">
+          <div class="score-chip" id="prev-pre-1">Pre: —</div>
+          <div class="score-chip" id="prev-post-1">Post: —</div>
+        </div>
+        <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="domain-body">
+        <div class="domain-def"><div class="def-label">Definition</div><p>The ability to identify what actually matters, frame decisions with tradeoffs visible, and recommend a clear course of action even when information is incomplete or the stakes are high.</p></div>
+        <div class="content-block"><h4>Behavioral Indicators</h4>
+          <ul class="indicators-list">
+            <li>Frames problems with a clear priority hierarchy before proposing solutions</li>
+            <li>Identifies the real decision at stake, not just the surface-level presenting question</li>
+            <li>Makes recommendations that acknowledge tradeoffs rather than presenting one-sided advocacy</li>
+            <li>Acts with directional confidence under uncertainty without waiting for perfect information</li>
+          </ul>
+        </div>
+        <div class="content-block"><h4>Proficiency Levels — Click to Select Pre &amp; Post Scores</h4>
+          <div class="proficiency-levels" id="levels-1">
+            <div class="level-card" onclick="selectLevel(1,1)" data-level="1"><div class="level-sel-indicator" id="sel-1-1"></div><div class="level-header"><div class="level-num">1</div><div class="level-name">Emerging</div></div><div class="level-text">I tend to respond to situations as they are presented to me. I have difficulty stepping back to identify the actual decision being made or the priorities at play. I often need others to frame the problem before I can contribute a substantive recommendation.</div></div>
+            <div class="level-card" onclick="selectLevel(1,2)" data-level="2"><div class="level-sel-indicator" id="sel-1-2"></div><div class="level-header"><div class="level-num">2</div><div class="level-name">Developing</div></div><div class="level-text">I am beginning to ask what matters most before responding, but my prioritization is inconsistent. I sometimes confuse urgent with important, and my recommendations do not always make the tradeoffs visible.</div></div>
+            <div class="level-card" onclick="selectLevel(1,3)" data-level="3"><div class="level-sel-indicator" id="sel-1-3"></div><div class="level-header"><div class="level-num">3</div><div class="level-name">Proficient</div></div><div class="level-text">I consistently frame problems with priorities visible before proposing action. My recommendations include explicit tradeoffs, and I am comfortable acting on partial information when the direction is clear enough.</div></div>
+            <div class="level-card" onclick="selectLevel(1,4)" data-level="4"><div class="level-sel-indicator" id="sel-1-4"></div><div class="level-header"><div class="level-num">4</div><div class="level-name">Distinguished</div></div><div class="level-text">Strategic clarity is a visible and distinguishing characteristic of how I work. I am frequently sought out to help frame complex or ambiguous situations and can build that capability in others in real time.</div></div>
+          </div>
+        </div>
+        <div class="scoring-section">
+          <div class="scoring-row">
+            <div class="score-group"><label>Pre-Program Score</label><select class="score-select" id="pre-1" onchange="updateDelta(1);saveState()"><option value="">—</option><option value="1">1 — Emerging</option><option value="2">2 — Developing</option><option value="3">3 — Proficient</option><option value="4">4 — Distinguished</option></select></div>
+            <div class="score-group"><label>Post-Program Score</label><select class="score-select" id="post-1" onchange="updateDelta(1);saveState()"><option value="">—</option><option value="1">1 — Emerging</option><option value="2">2 — Developing</option><option value="3">3 — Proficient</option><option value="4">4 — Distinguished</option></select></div>
+            <div class="score-group"><label>Delta (Δ)</label><div class="delta-display" id="delta-1">—</div></div>
+          </div>
+          <div class="content-block" style="margin-bottom:0"><h4>Tendency Marker</h4>
+            <div class="tendency-row">
+              <button class="tendency-btn" id="tend-1-NT" onclick="selectTendency(1,'NT')">Natural Tendency</button>
+              <button class="tendency-btn" id="tend-1-GE" onclick="selectTendency(1,'GE')">Growth Edge</button>
+              <button class="tendency-btn" id="tend-1-N" onclick="selectTendency(1,'N')">Neutral</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="map-d2"></div>
+    <div class="domain-card" id="dc-2">
+      <div class="domain-card-header" onclick="toggleDomain('dc-2')">
+        <div class="domain-num-badge">2</div>
+        <div class="domain-header-text"><div class="domain-name">Executive Communication</div><div class="domain-pillar-tag">Pillar 2: Executive Communication &amp; Advocacy</div></div>
+        <div class="domain-score-preview"><div class="score-chip" id="prev-pre-2">Pre: —</div><div class="score-chip" id="prev-post-2">Post: —</div></div>
+        <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="domain-body">
+        <div class="domain-def"><div class="def-label">Definition</div><p>The ability to communicate with authority, brevity, and clarity — adjusting message structure and language to the audience without losing substance, position, or credibility.</p></div>
+        <div class="content-block"><h4>Behavioral Indicators</h4>
+          <ul class="indicators-list">
+            <li>Leads with the ask or recommendation, not with background or context</li>
+            <li>Adjusts depth, language, and emphasis deliberately for different audiences</li>
+            <li>Delivers complex or difficult information concisely without sacrificing accuracy</li>
+            <li>Maintains confidence and clarity in delivery even when challenged or interrupted</li>
+          </ul>
+        </div>
+        <div class="content-block"><h4>Proficiency Levels — Click to Select Pre &amp; Post Scores</h4>
+          <div class="proficiency-levels" id="levels-2">
+            <div class="level-card" onclick="selectLevel(2,1)" data-level="1"><div class="level-sel-indicator" id="sel-2-1"></div><div class="level-header"><div class="level-num">1</div><div class="level-name">Emerging</div></div><div class="level-text">I tend to lead with context or background before arriving at my point. I generally use the same communication style regardless of audience or stakes.</div></div>
+            <div class="level-card" onclick="selectLevel(2,2)" data-level="2"><div class="level-sel-indicator" id="sel-2-2"></div><div class="level-header"><div class="level-num">2</div><div class="level-name">Developing</div></div><div class="level-text">I am aware that different audiences require different approaches and I sometimes adjust deliberately. My instinct is still to provide context first. I am building comfort with executive brevity.</div></div>
+            <div class="level-card" onclick="selectLevel(2,3)" data-level="3"><div class="level-sel-indicator" id="sel-2-3"></div><div class="level-header"><div class="level-num">3</div><div class="level-name">Proficient</div></div><div class="level-text">I consistently lead with a clear ask or recommendation. I adapt deliberately for different audiences and maintain composure when challenged. My delivery reflects a clear sense of what I need from the room.</div></div>
+            <div class="level-card" onclick="selectLevel(2,4)" data-level="4"><div class="level-sel-indicator" id="sel-2-4"></div><div class="level-header"><div class="level-num">4</div><div class="level-name">Distinguished</div></div><div class="level-text">Clear, authoritative communication is how others describe me. I compress complex ideas into precise, compelling language. Executives trust how I present.</div></div>
+          </div>
+        </div>
+        <div class="scoring-section">
+          <div class="scoring-row">
+            <div class="score-group"><label>Pre-Program Score</label><select class="score-select" id="pre-2" onchange="updateDelta(2);saveState()"><option value="">—</option><option value="1">1 — Emerging</option><option value="2">2 — Developing</option><option value="3">3 — Proficient</option><option value="4">4 — Distinguished</option></select></div>
+            <div class="score-group"><label>Post-Program Score</label><select class="score-select" id="post-2" onchange="updateDelta(2);saveState()"><option value="">—</option><option value="1">1 — Emerging</option><option value="2">2 — Developing</option><option value="3">3 — Proficient</option><option value="4">4 — Distinguished</option></select></div>
+            <div class="score-group"><label>Delta (Δ)</label><div class="delta-display" id="delta-2">—</div></div>
+          </div>
+          <div class="content-block" style="margin-bottom:0"><h4>Tendency Marker</h4><div class="tendency-row"><button class="tendency-btn" id="tend-2-NT" onclick="selectTendency(2,'NT')">Natural Tendency</button><button class="tendency-btn" id="tend-2-GE" onclick="selectTendency(2,'GE')">Growth Edge</button><button class="tendency-btn" id="tend-2-N" onclick="selectTendency(2,'N')">Neutral</button></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="map-d3"></div>
+    <div class="domain-card" id="dc-3">
+      <div class="domain-card-header" onclick="toggleDomain('dc-3')">
+        <div class="domain-num-badge">3</div>
+        <div class="domain-header-text"><div class="domain-name">Influence Without Authority</div><div class="domain-pillar-tag">Pillar 3: Influence &amp; Organizational Dynamics</div></div>
+        <div class="domain-score-preview"><div class="score-chip" id="prev-pre-3">Pre: —</div><div class="score-chip" id="prev-post-3">Post: —</div></div>
+        <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="domain-body">
+        <div class="domain-def"><div class="def-label">Definition</div><p>The ability to move people toward shared goals through intentional relationship-building, strategic stakeholder sequencing, and mutual benefit framing — without relying on positional power or formal authority.</p></div>
+        <div class="content-block"><h4>Behavioral Indicators</h4>
+          <ul class="indicators-list">
+            <li>Builds trust with peers, managers, and cross-functional stakeholders before making significant asks</li>
+            <li>Identifies what others value and uses mutual gains framing to create genuine alignment</li>
+            <li>Sequences influence deliberately — knows who to align first, and why, before making a move</li>
+            <li>Creates durable buy-in rather than short-term compliance through pressure or escalation</li>
+          </ul>
+        </div>
+        <div class="content-block"><h4>Proficiency Levels — Click to Select Pre &amp; Post Scores</h4>
+          <div class="proficiency-levels" id="levels-3">
+            <div class="level-card" onclick="selectLevel(3,1)" data-level="1"><div class="level-sel-indicator" id="sel-3-1"></div><div class="level-header"><div class="level-num">1</div><div class="level-name">Emerging</div></div><div class="level-text">I rely on formal channels or escalation to move people toward outcomes. I have limited visibility into what stakeholders value and rarely think ahead about who needs to be aligned.</div></div>
+            <div class="level-card" onclick="selectLevel(3,2)" data-level="2"><div class="level-sel-indicator" id="sel-3-2"></div><div class="level-header"><div class="level-num">2</div><div class="level-name">Developing</div></div><div class="level-text">I am building awareness of stakeholder dynamics and beginning to consider alignment before making significant requests. My influence efforts are present but not yet consistently sequenced.</div></div>
+            <div class="level-card" onclick="selectLevel(3,3)" data-level="3"><div class="level-sel-indicator" id="sel-3-3"></div><div class="level-header"><div class="level-num">3</div><div class="level-name">Proficient</div></div><div class="level-text">I approach influence deliberately and proactively. I invest in stakeholder relationships ahead of key moments. My asks rarely come as surprises because I have done the relational groundwork in advance.</div></div>
+            <div class="level-card" onclick="selectLevel(3,4)" data-level="4"><div class="level-sel-indicator" id="sel-3-4"></div><div class="level-header"><div class="level-num">4</div><div class="level-name">Distinguished</div></div><div class="level-text">Organizational influence is a core signature strength. I understand power dynamics and informal influence channels intuitively, and others rely on me to navigate complex stakeholder environments.</div></div>
+          </div>
+        </div>
+        <div class="scoring-section">
+          <div class="scoring-row">
+            <div class="score-group"><label>Pre-Program Score</label><select class="score-select" id="pre-3" onchange="updateDelta(3);saveState()"><option value="">—</option><option value="1">1 — Emerging</option><option value="2">2 — Developing</option><option value="3">3 — Proficient</option><option value="4">4 — Distinguished</option></select></div>
+            <div class="score-group"><label>Post-Program Score</label><select class="score-select" id="post-3" onchange="updateDelta(3);saveState()"><option value="">—</option><option value="1">1 — Emerging</option><option value="2">2 — Developing</option><option value="3">3 — Proficient</option><option value="4">4 — Distinguished</option></select></div>
+            <div class="score-group"><label>Delta (Δ)</label><div class="delta-display" id="delta-3">—</div></div>
+          </div>
+          <div class="content-block" style="margin-bottom:0"><h4>Tendency Marker</h4><div class="tendency-row"><button class="tendency-btn" id="tend-3-NT" onclick="selectTendency(3,'NT')">Natural Tendency</button><button class="tendency-btn" id="tend-3-GE" onclick="selectTendency(3,'GE')">Growth Edge</button><button class="tendency-btn" id="tend-3-N" onclick="selectTendency(3,'N')">Neutral</button></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="map-d4"></div>
+    <div class="domain-card" id="dc-4">
+      <div class="domain-card-header" onclick="toggleDomain('dc-4')">
+        <div class="domain-num-badge">4</div>
+        <div class="domain-header-text"><div class="domain-name">Productive Tension &amp; Conflict Navigation</div><div class="domain-pillar-tag">Pillar 4: Leading Projects Through Resistance</div></div>
+        <div class="domain-score-preview"><div class="score-chip" id="prev-pre-4">Pre: —</div><div class="score-chip" id="prev-post-4">Post: —</div></div>
+        <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="domain-body">
+        <div class="domain-def"><div class="def-label">Definition</div><p>The ability to engage constructively when disagreement, friction, or resistance arises — holding a clear position with confidence while keeping relationships intact and organizational goals in view.</p></div>
+        <div class="content-block"><h4>Behavioral Indicators</h4>
+          <ul class="indicators-list">
+            <li>Engages conflict or resistance directly without becoming defensive, avoidant, or escalatory</li>
+            <li>Maintains a clear position under pressure while remaining genuinely open to new information</li>
+            <li>Uses friction productively — turning disagreement into clearer outcomes rather than avoiding it</li>
+            <li>Distinguishes between productive tension and destructive conflict, and responds to each differently</li>
+          </ul>
+        </div>
+        <div class="content-block"><h4>Proficiency Levels — Click to Select Pre &amp; Post Scores</h4>
+          <div class="proficiency-levels" id="levels-4">
+            <div class="level-card" onclick="selectLevel(4,1)" data-level="1"><div class="level-sel-indicator" id="sel-4-1"></div><div class="level-header"><div class="level-num">1</div><div class="level-name">Emerging</div></div><div class="level-text">Conflict or direct pushback tends to cause me to either escalate prematurely or withdraw from my position. I struggle to stay regulated when challenged and prefer to avoid tension when possible.</div></div>
+            <div class="level-card" onclick="selectLevel(4,2)" data-level="2"><div class="level-sel-indicator" id="sel-4-2"></div><div class="level-header"><div class="level-num">2</div><div class="level-name">Developing</div></div><div class="level-text">I am learning to engage conflict more directly, but my responses are inconsistent. I sometimes hold my position well and other times concede too quickly or push back in ways that damage relationships.</div></div>
+            <div class="level-card" onclick="selectLevel(4,3)" data-level="3"><div class="level-sel-indicator" id="sel-4-3"></div><div class="level-header"><div class="level-num">3</div><div class="level-name">Proficient</div></div><div class="level-text">I engage tension directly and constructively. I can hold a position with clarity while remaining genuinely open to new information. I come out of difficult conversations with both the relationship and outcome intact.</div></div>
+            <div class="level-card" onclick="selectLevel(4,4)" data-level="4"><div class="level-sel-indicator" id="sel-4-4"></div><div class="level-header"><div class="level-num">4</div><div class="level-name">Distinguished</div></div><div class="level-text">Conflict navigation is a visible signature strength. Others come to me when situations are difficult because they trust my composure and judgment under pressure. I model productive tension for peers.</div></div>
+          </div>
+        </div>
+        <div class="scoring-section">
+          <div class="scoring-row">
+            <div class="score-group"><label>Pre-Program Score</label><select class="score-select" id="pre-4" onchange="updateDelta(4);saveState()"><option value="">—</option><option value="1">1 — Emerging</option><option value="2">2 — Developing</option><option value="3">3 — Proficient</option><option value="4">4 — Distinguished</option></select></div>
+            <div class="score-group"><label>Post-Program Score</label><select class="score-select" id="post-4" onchange="updateDelta(4);saveState()"><option value="">—</option><option value="1">1 — Emerging</option><option value="2">2 — Developing</option><option value="3">3 — Proficient</option><option value="4">4 — Distinguished</option></select></div>
+            <div class="score-group"><label>Delta (Δ)</label><div class="delta-display" id="delta-4">—</div></div>
+          </div>
+          <div class="content-block" style="margin-bottom:0"><h4>Tendency Marker</h4><div class="tendency-row"><button class="tendency-btn" id="tend-4-NT" onclick="selectTendency(4,'NT')">Natural Tendency</button><button class="tendency-btn" id="tend-4-GE" onclick="selectTendency(4,'GE')">Growth Edge</button><button class="tendency-btn" id="tend-4-N" onclick="selectTendency(4,'N')">Neutral</button></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="map-d5"></div>
+    <div class="domain-card" id="dc-5">
+      <div class="domain-card-header" onclick="toggleDomain('dc-5')">
+        <div class="domain-num-badge">5</div>
+        <div class="domain-header-text"><div class="domain-name">Data Fluency &amp; Impact Framing</div><div class="domain-pillar-tag">Pillar 5: Data Fluency &amp; Impact Communication</div></div>
+        <div class="domain-score-preview"><div class="score-chip" id="prev-pre-5">Pre: —</div><div class="score-chip" id="prev-post-5">Post: —</div></div>
+        <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="domain-body">
+        <div class="domain-def"><div class="def-label">Definition</div><p>The ability to select meaningful metrics, interpret them accurately, and build credible advocacy narratives that tie individual or team work to organizational outcomes in the language of business impact.</p></div>
+        <div class="content-block"><h4>Behavioral Indicators</h4>
+          <ul class="indicators-list">
+            <li>Selects leading and lagging indicators that are directly relevant to the decision or advocacy at hand</li>
+            <li>Reads and interprets operational and financial data with sufficient fluency to inform recommendations</li>
+            <li>Builds advocacy narratives that include a clear metric, a baseline, and a projected organizational outcome</li>
+            <li>Translates daily work into language that connects to revenue, retention, risk, or operational efficiency</li>
+          </ul>
+        </div>
+        <div class="content-block"><h4>Proficiency Levels — Click to Select Pre &amp; Post Scores</h4>
+          <div class="proficiency-levels" id="levels-5">
+            <div class="level-card" onclick="selectLevel(5,1)" data-level="1"><div class="level-sel-indicator" id="sel-5-1"></div><div class="level-header"><div class="level-num">1</div><div class="level-name">Emerging</div></div><div class="level-text">I rarely use data to support my recommendations. I am uncomfortable with financial or operational metrics and tend to rely on observation or anecdote to make my case.</div></div>
+            <div class="level-card" onclick="selectLevel(5,2)" data-level="2"><div class="level-sel-indicator" id="sel-5-2"></div><div class="level-header"><div class="level-num">2</div><div class="level-name">Developing</div></div><div class="level-text">I reference data in my advocacy but often lack the specificity or financial language to make it fully credible. I do not yet select metrics with strategic intent or tie them reliably to organizational outcomes.</div></div>
+            <div class="level-card" onclick="selectLevel(5,3)" data-level="3"><div class="level-sel-indicator" id="sel-5-3"></div><div class="level-header"><div class="level-num">3</div><div class="level-name">Proficient</div></div><div class="level-text">I consistently anchor my advocacy in specific, relevant metrics. I can read basic financial and operational data and connect it to my recommendations. My narratives include a baseline, a projected outcome, and a statement of impact.</div></div>
+            <div class="level-card" onclick="selectLevel(5,4)" data-level="4"><div class="level-sel-indicator" id="sel-5-4"></div><div class="level-header"><div class="level-num">4</div><div class="level-name">Distinguished</div></div><div class="level-text">Data fluency is a signature strength. I build financially grounded advocacy narratives and help others develop this skill. Executives treat my data-backed positions with markedly higher trust.</div></div>
+          </div>
+        </div>
+        <div class="scoring-section">
+          <div class="scoring-row">
+            <div class="score-group"><label>Pre-Program Score</label><select class="score-select" id="pre-5" onchange="updateDelta(5);saveState()"><option value="">—</option><option value="1">1 — Emerging</option><option value="2">2 — Developing</option><option value="3">3 — Proficient</option><option value="4">4 — Distinguished</option></select></div>
+            <div class="score-group"><label>Post-Program Score</label><select class="score-select" id="post-5" onchange="updateDelta(5);saveState()"><option value="">—</option><option value="1">1 — Emerging</option><option value="2">2 — Developing</option><option value="3">3 — Proficient</option><option value="4">4 — Distinguished</option></select></div>
+            <div class="score-group"><label>Delta (Δ)</label><div class="delta-display" id="delta-5">—</div></div>
+          </div>
+          <div class="content-block" style="margin-bottom:0"><h4>Tendency Marker</h4><div class="tendency-row"><button class="tendency-btn" id="tend-5-NT" onclick="selectTendency(5,'NT')">Natural Tendency</button><button class="tendency-btn" id="tend-5-GE" onclick="selectTendency(5,'GE')">Growth Edge</button><button class="tendency-btn" id="tend-5-N" onclick="selectTendency(5,'N')">Neutral</button></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="map-d6"></div>
+    <div class="domain-card" id="dc-6">
+      <div class="domain-card-header" onclick="toggleDomain('dc-6')">
+        <div class="domain-num-badge">6</div>
+        <div class="domain-header-text"><div class="domain-name">Developing Others</div><div class="domain-pillar-tag">Cross-Pillar: Leadership Identity</div></div>
+        <div class="domain-score-preview"><div class="score-chip" id="prev-pre-6">Pre: —</div><div class="score-chip" id="prev-post-6">Post: —</div></div>
+        <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="domain-body">
+        <div class="domain-def"><div class="def-label">Definition</div><p>The degree to which a leader actively invests in the growth, confidence, and capability of the people around them — through specific feedback, deliberate coaching, visible modeling, and intentional enablement.</p></div>
+        <div class="content-block"><h4>Behavioral Indicators</h4>
+          <ul class="indicators-list">
+            <li>Provides timely, specific, and actionable feedback without waiting for formal review cycles</li>
+            <li>Creates space for others to grow by delegating with support rather than rescuing or micromanaging</li>
+            <li>Models the behaviors they want to see in others, particularly under pressure or in high-visibility moments</li>
+            <li>Demonstrates genuine curiosity about what others are working toward, not just what they are working on</li>
+          </ul>
+        </div>
+        <div class="content-block"><h4>Proficiency Levels — Click to Select Pre &amp; Post Scores</h4>
+          <div class="proficiency-levels" id="levels-6">
+            <div class="level-card" onclick="selectLevel(6,1)" data-level="1"><div class="level-sel-indicator" id="sel-6-1"></div><div class="level-header"><div class="level-num">1</div><div class="level-name">Emerging</div></div><div class="level-text">I rarely give feedback outside of formal processes. I focus primarily on my own performance and have not yet developed intentional habits around developing the people around me.</div></div>
+            <div class="level-card" onclick="selectLevel(6,2)" data-level="2"><div class="level-sel-indicator" id="sel-6-2"></div><div class="level-header"><div class="level-num">2</div><div class="level-name">Developing</div></div><div class="level-text">I care about others' growth but struggle with the timing and specificity of feedback. I sometimes rescue rather than coach, and my development of others is inconsistent.</div></div>
+            <div class="level-card" onclick="selectLevel(6,3)" data-level="3"><div class="level-sel-indicator" id="sel-6-3"></div><div class="level-header"><div class="level-num">3</div><div class="level-name">Proficient</div></div><div class="level-text">I give timely, specific feedback regularly and create deliberate space for others to practice and grow. People around me report feeling seen, challenged, and supported.</div></div>
+            <div class="level-card" onclick="selectLevel(6,4)" data-level="4"><div class="level-sel-indicator" id="sel-6-4"></div><div class="level-header"><div class="level-num">4</div><div class="level-name">Distinguished</div></div><div class="level-text">Developing others is a visible signature strength. People grow more quickly in my presence, and I am sought out for coaching and mentorship. I create environments where others genuinely step up.</div></div>
+          </div>
+        </div>
+        <div class="scoring-section">
+          <div class="scoring-row">
+            <div class="score-group"><label>Pre-Program Score</label><select class="score-select" id="pre-6" onchange="updateDelta(6);saveState()"><option value="">—</option><option value="1">1 — Emerging</option><option value="2">2 — Developing</option><option value="3">3 — Proficient</option><option value="4">4 — Distinguished</option></select></div>
+            <div class="score-group"><label>Post-Program Score</label><select class="score-select" id="post-6" onchange="updateDelta(6);saveState()"><option value="">—</option><option value="1">1 — Emerging</option><option value="2">2 — Developing</option><option value="3">3 — Proficient</option><option value="4">4 — Distinguished</option></select></div>
+            <div class="score-group"><label>Delta (Δ)</label><div class="delta-display" id="delta-6">—</div></div>
+          </div>
+          <div class="content-block" style="margin-bottom:0"><h4>Tendency Marker</h4><div class="tendency-row"><button class="tendency-btn" id="tend-6-NT" onclick="selectTendency(6,'NT')">Natural Tendency</button><button class="tendency-btn" id="tend-6-GE" onclick="selectTendency(6,'GE')">Growth Edge</button><button class="tendency-btn" id="tend-6-N" onclick="selectTendency(6,'N')">Neutral</button></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="map-d7"></div>
+    <div class="domain-card" id="dc-7">
+      <div class="domain-card-header" onclick="toggleDomain('dc-7')">
+        <div class="domain-num-badge">7</div>
+        <div class="domain-header-text"><div class="domain-name">Professional Composure &amp; Executive Poise</div><div class="domain-pillar-tag">Cross-Pillar: Leadership Identity &amp; Executive Poise</div></div>
+        <div class="domain-score-preview"><div class="score-chip" id="prev-pre-7">Pre: —</div><div class="score-chip" id="prev-post-7">Post: —</div></div>
+        <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="domain-body">
+        <div class="domain-def"><div class="def-label">Definition</div><p>The stability, presence, and emotional regulation that others experience when interacting with you — particularly under pressure, in ambiguity, at high visibility, or following setback.</p></div>
+        <div class="content-block"><h4>Behavioral Indicators</h4>
+          <ul class="indicators-list">
+            <li>Remains stable and communicates clearly under organizational pressure, ambiguity, or public challenge</li>
+            <li>Recovers from setbacks with observable speed — without losing momentum, trust, or forward direction</li>
+            <li>Separates personal emotional reaction from professional response in real time, not after the fact</li>
+            <li>Conveys confidence through tone, pacing, and presence — not only through the content of what is said</li>
+          </ul>
+        </div>
+        <div class="content-block"><h4>Proficiency Levels — Click to Select Pre &amp; Post Scores</h4>
+          <div class="proficiency-levels" id="levels-7">
+            <div class="level-card" onclick="selectLevel(7,1)" data-level="1"><div class="level-sel-indicator" id="sel-7-1"></div><div class="level-header"><div class="level-num">1</div><div class="level-name">Emerging</div></div><div class="level-text">Pressure or ambiguity visibly affects my communication and decision-making. I have difficulty separating personal reaction from professional response in the moment. Recovery takes longer than I would like.</div></div>
+            <div class="level-card" onclick="selectLevel(7,2)" data-level="2"><div class="level-sel-indicator" id="sel-7-2"></div><div class="level-header"><div class="level-num">2</div><div class="level-name">Developing</div></div><div class="level-text">I am more aware of how pressure affects me and am actively working to regulate my responses. My composure is improving but inconsistent — I perform well in some high-pressure moments and struggle in others.</div></div>
+            <div class="level-card" onclick="selectLevel(7,3)" data-level="3"><div class="level-sel-indicator" id="sel-7-3"></div><div class="level-header"><div class="level-num">3</div><div class="level-name">Proficient</div></div><div class="level-text">I manage pressure and ambiguity with visible stability. I separate personal reaction from professional response reliably, and others describe me as composed and trustworthy in difficult moments.</div></div>
+            <div class="level-card" onclick="selectLevel(7,4)" data-level="4"><div class="level-sel-indicator" id="sel-7-4"></div><div class="level-header"><div class="level-num">4</div><div class="level-name">Distinguished</div></div><div class="level-text">Executive poise is a defining characteristic of how others experience my leadership. I am sought out for high-visibility and high-stakes situations specifically because of the stability I bring.</div></div>
+          </div>
+        </div>
+        <div class="scoring-section">
+          <div class="scoring-row">
+            <div class="score-group"><label>Pre-Program Score</label><select class="score-select" id="pre-7" onchange="updateDelta(7);saveState()"><option value="">—</option><option value="1">1 — Emerging</option><option value="2">2 — Developing</option><option value="3">3 — Proficient</option><option value="4">4 — Distinguished</option></select></div>
+            <div class="score-group"><label>Post-Program Score</label><select class="score-select" id="post-7" onchange="updateDelta(7);saveState()"><option value="">—</option><option value="1">1 — Emerging</option><option value="2">2 — Developing</option><option value="3">3 — Proficient</option><option value="4">4 — Distinguished</option></select></div>
+            <div class="score-group"><label>Delta (Δ)</label><div class="delta-display" id="delta-7">—</div></div>
+          </div>
+          <div class="content-block" style="margin-bottom:0"><h4>Tendency Marker</h4><div class="tendency-row"><button class="tendency-btn" id="tend-7-NT" onclick="selectTendency(7,'NT')">Natural Tendency</button><button class="tendency-btn" id="tend-7-GE" onclick="selectTendency(7,'GE')">Growth Edge</button><button class="tendency-btn" id="tend-7-N" onclick="selectTendency(7,'N')">Neutral</button></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCORING SUMMARY -->
+    <div id="map-summary"></div>
+    <div class="summary-card">
+      <h3>Scoring Summary</h3>
+      <p style="font-size:13px;font-weight:300;color:var(--taupe);margin-bottom:16px">Complete this page twice. At program open, record your Pre-Program score. At program close, record your Post-Program score and calculate the delta. Bring this to your Session 6 Leadership Discovery conversation.</p>
+      <div style="overflow-x:auto">
+        <table class="summary-table" id="summaryTable">
+          <thead><tr><th>#</th><th>Domain</th><th>Tendency</th><th>Pre /4</th><th>Post /4</th><th>Δ</th></tr></thead>
+          <tbody id="summaryBody"></tbody>
+          <tfoot><tr class="total-row"><td colspan="3" style="font-weight:700">TOTAL</td><td id="totalPre">—/28</td><td id="totalPost">—/28</td><td id="totalDelta">—</td></tr></tfoot>
+        </table>
+      </div>
+      <div class="summary-key">Tendency Key: <strong>NT</strong> = Natural Tendency &nbsp;·&nbsp; <strong>GE</strong> = Growth Edge &nbsp;·&nbsp; <strong>N</strong> = Neutral</div>
+    </div>
+
+    <!-- REFLECTION -->
+    <div class="reflection-card">
+      <h3>Reflection Prompts</h3>
+      <div class="reflection-prompt">
+        <div class="rp-num">Prompt 1</div>
+        <p>Which domain showed the greatest growth between pre and post? What specifically changed in how you show up?</p>
+        <textarea id="reflect-1" placeholder="Your reflection here..." oninput="saveState()"></textarea>
+      </div>
+      <div class="reflection-prompt">
+        <div class="rp-num">Prompt 2</div>
+        <p>Which domain carries the highest Natural Tendency rating? How have you been using that strength — and where is it most underutilized?</p>
+        <textarea id="reflect-2" placeholder="Your reflection here..." oninput="saveState()"></textarea>
+      </div>
+      <div class="reflection-prompt">
+        <div class="rp-num">Prompt 3</div>
+        <p>Which domain is both a Growth Edge and your lowest post-program score? What would it take to move that score by one full level in the next 90 days?</p>
+        <textarea id="reflect-3" placeholder="Your reflection here..." oninput="saveState()"></textarea>
+      </div>
+    </div>
+
+    <!-- POISE PROFILES -->
+    <div id="map-profiles"></div>
+    <div class="profiles-card">
+      <h3>Leadership Poise Profiles</h3>
+      <p class="profiles-intro">You are not defined by your profile; rather, your proficiency scores reveal a development plan. The six profiles below are drawn from recurring patterns in how executive leaders carry their strengths. A profile is not a ceiling — it is a starting point with a name.</p>
+      <div class="profiles-grid" id="profilesGrid">
+        <div class="profile-card" id="profile-architect">
+          <div class="profile-name">The Strategic Architect</div>
+          <div class="profile-trigger">D1 + D5 highest</div>
+          <div class="profile-block-label">Signature Strength</div>
+          <p class="profile-text">You are unusually good at seeing through complexity to identify what actually matters and building the evidence to support it. Your data-grounded advocacy is difficult to ignore.</p>
+          <div class="profile-block-label">Watch For</div>
+          <p class="profile-text">Relational influence and conflict navigation may not come as naturally. Technically sound arguments can lose traction in emotionally charged environments. Invest in D3 and D4.</p>
+        </div>
+        <div class="profile-card" id="profile-diplomat">
+          <div class="profile-name">The Organizational Diplomat</div>
+          <div class="profile-trigger">D3 + D4 highest</div>
+          <div class="profile-block-label">Signature Strength</div>
+          <p class="profile-text">You navigate people and complexity with an intuition most professionals never fully develop. You know how to sequence influence and bring competing stakeholders toward alignment.</p>
+          <div class="profile-block-label">Watch For</div>
+          <p class="profile-text">Data framing and strategic clarity may be growth edges. Without metrics to back your influence, it can be perceived as relationship-dependent rather than evidence-based. Invest in D1 and D5.</p>
+        </div>
+        <div class="profile-card" id="profile-communicator">
+          <div class="profile-name">The Executive Communicator</div>
+          <div class="profile-trigger">D2 + D7 highest</div>
+          <div class="profile-block-label">Signature Strength</div>
+          <p class="profile-text">You command rooms. Your presence is deliberate, your delivery is clear, and your composure under pressure earns trust that others have to work harder to establish.</p>
+          <div class="profile-block-label">Watch For</div>
+          <p class="profile-text">Influence strategy and developing others may be areas where your natural presence is not enough on its own. Ensure communication is backed by intentional stakeholder planning. Invest in D3 and D6.</p>
+        </div>
+        <div class="profile-card" id="profile-catalyst">
+          <div class="profile-name">The Team Catalyst</div>
+          <div class="profile-trigger">D6 + D3 highest</div>
+          <div class="profile-block-label">Signature Strength</div>
+          <p class="profile-text">You bring out the best in the people around you and build coalitions that others can't. You create psychological safety and understand that organizational outcomes are built through people.</p>
+          <div class="profile-block-label">Watch For</div>
+          <p class="profile-text">Data fluency and strategic framing may be the edges that limit your executive credibility. The strength you build in others may not be visible to leadership because it isn't yet quantified. Invest in D1 and D5.</p>
+        </div>
+        <div class="profile-card" id="profile-resilient">
+          <div class="profile-name">The Resilient Leader</div>
+          <div class="profile-trigger">D4 + D7 highest</div>
+          <div class="profile-block-label">Signature Strength</div>
+          <p class="profile-text">You handle pressure, setback, and conflict with a composure that others notice and rely on. When situations escalate or become ambiguous, people look to you. That stability is a rare and genuinely valuable leadership asset.</p>
+          <div class="profile-block-label">Watch For</div>
+          <p class="profile-text">Influence building and data framing may be less developed. Composure earns respect, but translating that respect into organizational movement requires intentional influence strategy. Invest in D3 and D5.</p>
+        </div>
+        <div class="profile-card" id="profile-balanced">
+          <div class="profile-name">The Balanced Operator</div>
+          <div class="profile-trigger">Scores within 1 point across most domains</div>
+          <div class="profile-block-label">Signature Strength</div>
+          <p class="profile-text">You are well-rounded. You bring consistent, reliable performance across all seven domains without an obvious vulnerability. This signals deep self-awareness and adaptability.</p>
+          <div class="profile-block-label">Watch For</div>
+          <p class="profile-text">Well-rounded professionals sometimes lack a signature domain. As you grow, consider deliberately developing one domain to a Distinguished level to create an executive signature that is unmistakably yours.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      <strong>DPS Leadership Proficiency Map™ is a Proprietary Assessment Instrument</strong><br>
+      © 2026 Dynamic Practice Solutions. All rights reserved. · dynamicpracticesolutions.com · collectivecoaching.com
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODALS ═══ -->
+<div class="modal-overlay" id="googleModal" onclick="closeModal('googleModal')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal('googleModal')">×</button>
+    <h3>Save to Google Docs</h3>
+    <p>Google Docs doesn't accept direct browser uploads, but it only takes a moment:</p>
+    <ol>
+      <li>Click <strong>"Download .html"</strong> below to save the file to your computer.</li>
+      <li>Go to <strong>drive.google.com</strong> and click <strong>New → File upload</strong>.</li>
+      <li>Select the downloaded <code>next-level-workbook.html</code> file.</li>
+      <li>Right-click the uploaded file → <strong>Open with → Google Docs</strong>. Google converts it automatically.</li>
+    </ol>
+    <p class="modal-note">Note: Google Docs preserves text and structure. Interactive checkboxes become static text, but all content is fully readable and editable.</p>
+    <div class="modal-actions">
+      <button class="modal-btn primary" onclick="downloadHTML();closeModal('googleModal')">Download .html</button>
+      <a class="modal-btn ghost" href="https://drive.google.com" target="_blank" rel="noopener" style="text-decoration:none">Open Google Drive ↗</a>
+    </div>
+  </div>
+</div>
+<div class="modal-overlay" id="wordModal" onclick="closeModal('wordModal')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal('wordModal')">×</button>
+    <h3>Open in Microsoft Word</h3>
+    <p>Word opens HTML files directly as editable documents:</p>
+    <ol>
+      <li>Click <strong>"Download .html"</strong> below to save the file.</li>
+      <li>Open <strong>Microsoft Word</strong> → <strong>File → Open</strong> → select the downloaded file.</li>
+      <li>Go to <strong>File → Save As</strong> and choose <strong>.docx</strong> to save your own copy.</li>
+    </ol>
+    <p class="modal-note">Tip: You can also right-click the downloaded file and choose "Open with → Microsoft Word."</p>
+    <div class="modal-actions">
+      <button class="modal-btn primary" onclick="downloadHTML();closeModal('wordModal')">Download .html</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══ DATA STORE ═══
+const scores = {pre:{},post:{},tendency:{}};
+const levelSelections = {}; // domain -> {pre: level, post: level}
+
+// ═══ PAGE SWITCHING ═══
+function showPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  else {
+    const tabs = document.querySelectorAll('.nav-tab');
+    if (id === 'p1') tabs[0].classList.add('active');
+    else tabs[1].classList.add('active');
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function navTo(id) {
+  setTimeout(() => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({behavior:'smooth',block:'start'});
+  }, 80);
+}
+
+// ═══ DRAWER ═══
+function toggleDrawer() {
+  document.getElementById('drawer').classList.toggle('open');
+  document.getElementById('drawerOverlay').classList.toggle('open');
+  document.getElementById('hamburgerBtn').classList.toggle('open');
+}
+
+// ═══ SESSION TOGGLE (PAGE 1) ═══
+function toggleSession(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+function toggleRead(id, e) {
+  e.stopPropagation();
+  document.getElementById(id).classList.toggle('checked');
+  updateP1Progress();
+}
+
+// ═══ DOMAIN TOGGLE (PAGE 2) ═══
+function toggleDomain(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+
+// ═══ LEVEL SELECTION — first click = Pre, second click = Post, third = clear ═══
+function selectLevel(domain, level) {
+  if (!levelSelections[domain]) levelSelections[domain] = {pre:null,post:null};
+  const sel = levelSelections[domain];
+
+  if (!sel.pre) {
+    sel.pre = level;
+    document.getElementById('pre-'+domain).value = level;
+  } else if (!sel.post && level !== sel.pre) {
+    sel.post = level;
+    document.getElementById('post-'+domain).value = level;
+  } else if (sel.pre === level && !sel.post) {
+    sel.pre = null;
+    document.getElementById('pre-'+domain).value = '';
+  } else if (sel.post === level) {
+    sel.post = null;
+    document.getElementById('post-'+domain).value = '';
+  } else {
+    sel.pre = level;
+    sel.post = null;
+    document.getElementById('pre-'+domain).value = level;
+    document.getElementById('post-'+domain).value = '';
+  }
+
+  updateLevelVisuals(domain);
+  updateDelta(domain);
+  saveState();
+}
+
+function updateLevelVisuals(domain) {
+  const sel = levelSelections[domain] || {pre:null,post:null};
+  for (let l = 1; l <= 4; l++) {
+    const card = document.querySelector(`#levels-${domain} [data-level="${l}"]`);
+    const ind = document.getElementById(`sel-${domain}-${l}`);
+    if (!card || !ind) continue;
+    card.classList.remove('selected-pre','selected-post','selected-both');
+    ind.innerHTML = '';
+    const isPre = sel.pre == l;
+    const isPost = sel.post == l;
+    if (isPre && isPost) {
+      card.classList.add('selected-both');
+      ind.innerHTML = '<div class="sel-dot pre"></div><div class="sel-dot post"></div>';
+    } else if (isPre) {
+      card.classList.add('selected-pre');
+      ind.innerHTML = '<div class="sel-dot pre"></div>';
+    } else if (isPost) {
+      card.classList.add('selected-post');
+      ind.innerHTML = '<div class="sel-dot post"></div>';
+    }
+  }
+  // sync dropdowns → preview chips
+  const preVal = document.getElementById('pre-'+domain).value;
+  const postVal = document.getElementById('post-'+domain).value;
+  const preChip = document.getElementById('prev-pre-'+domain);
+  const postChip = document.getElementById('prev-post-'+domain);
+  if (preChip) {
+    preChip.textContent = preVal ? 'Pre: '+preVal : 'Pre: —';
+    preChip.className = 'score-chip' + (preVal ? ' has-score' : '');
+  }
+  if (postChip) {
+    postChip.textContent = postVal ? 'Post: '+postVal : 'Post: —';
+    postChip.className = 'score-chip' + (postVal ? ' has-score' : '');
+  }
+}
+
+// ═══ DELTA ═══
+function updateDelta(domain) {
+  const pre = parseInt(document.getElementById('pre-'+domain).value) || null;
+  const post = parseInt(document.getElementById('post-'+domain).value) || null;
+  const el = document.getElementById('delta-'+domain);
+  if (pre && post) {
+    const d = post - pre;
+    el.textContent = (d > 0 ? '+' : '') + d;
+    el.style.color = d > 0 ? 'var(--green)' : d < 0 ? 'var(--berry)' : 'var(--taupe)';
+  } else {
+    el.textContent = '—';
+    el.style.color = 'var(--taupe-light)';
+  }
+  updateSummaryTable();
+  updateLevelVisuals(domain);
+}
+
+// ═══ TENDENCY ═══
+function selectTendency(domain, t) {
+  ['NT','GE','N'].forEach(v => {
+    const btn = document.getElementById(`tend-${domain}-${v}`);
+    if (btn) { btn.classList.remove('selected','ge','neutral'); }
+  });
+  scores.tendency[domain] = t;
+  const btn = document.getElementById(`tend-${domain}-${t}`);
+  if (btn) {
+    btn.classList.add('selected');
+    if (t === 'GE') btn.classList.add('ge');
+    if (t === 'N') btn.classList.add('neutral');
+  }
+  updateSummaryTable();
+  saveState();
+}
+
+// ═══ SUMMARY TABLE ═══
+const DOMAIN_NAMES = ['Strategic Clarity','Executive Communication','Influence Without Authority','Productive Tension & Conflict Navigation','Data Fluency & Impact Framing','Developing Others','Professional Composure & Executive Poise'];
+
+function updateSummaryTable() {
+  const tbody = document.getElementById('summaryBody');
+  if (!tbody) return;
+  let totalPre = 0, totalPost = 0, preCount = 0, postCount = 0;
+  tbody.innerHTML = '';
+  for (let i = 1; i <= 7; i++) {
+    const pre = document.getElementById('pre-'+i)?.value || '';
+    const post = document.getElementById('post-'+i)?.value || '';
+    const tend = scores.tendency[i] || '';
+    const delta = (pre && post) ? (parseInt(post)-parseInt(pre)) : null;
+    if (pre) { totalPre += parseInt(pre); preCount++; }
+    if (post) { totalPost += parseInt(post); postCount++; }
+    const tendBadge = tend ? `<span class="tend-badge tend-${tend.toLowerCase()}">${tend}</span>` : '—';
+    const deltaStr = delta !== null ? `<span class="${delta > 0 ? 'delta-pos' : delta < 0 ? '' : 'delta-zero'}">${delta > 0 ? '+' : ''}${delta}</span>` : '—';
+    tbody.innerHTML += `<tr><td class="d-num">${i}</td><td><strong>${DOMAIN_NAMES[i-1]}</strong></td><td>${tendBadge}</td><td>${pre || '—'}</td><td>${post || '—'}</td><td>${deltaStr}</td></tr>`;
+  }
+  document.getElementById('totalPre').textContent = preCount > 0 ? totalPre+'/28' : '—/28';
+  document.getElementById('totalPost').textContent = postCount > 0 ? totalPost+'/28' : '—/28';
+  const td = (preCount > 0 && postCount > 0) ? totalPost - totalPre : null;
+  document.getElementById('totalDelta').innerHTML = td !== null ? `<span class="${td>0?'delta-pos':''}">${td>0?'+':''}${td}</span>` : '—';
+  highlightProfile();
+}
+
+// ═══ PROFILE HIGHLIGHTER ═══
+function highlightProfile() {
+  const s = {};
+  for (let i = 1; i <= 7; i++) {
+    const v = document.getElementById('pre-'+i)?.value;
+    s[i] = v ? parseInt(v) : 0;
+  }
+  const all = Object.values(s).filter(v=>v>0);
+  if (all.length < 7) { document.querySelectorAll('.profile-card').forEach(c=>{ c.classList.remove('highlighted'); c.querySelector('.profile-match-badge')?.remove(); }); return; }
+  const max = Math.max(...all);
+  const min = Math.min(...all);
+  let profile = null;
+  if (max - min <= 1) profile = 'balanced';
+  else if (s[1] >= max-0.5 && s[5] >= max-0.5) profile = 'architect';
+  else if (s[3] >= max-0.5 && s[4] >= max-0.5) profile = 'diplomat';
+  else if (s[2] >= max-0.5 && s[7] >= max-0.5) profile = 'communicator';
+  else if (s[6] >= max-0.5 && s[3] >= max-0.5) profile = 'catalyst';
+  else if (s[4] >= max-0.5 && s[7] >= max-0.5) profile = 'resilient';
+  const ids = ['architect','diplomat','communicator','catalyst','resilient','balanced'];
+  ids.forEach(id => {
+    const card = document.getElementById('profile-'+id);
+    if (!card) return;
+    card.classList.remove('highlighted');
+    card.querySelector('.profile-match-badge')?.remove();
+    if (id === profile) {
+      card.classList.add('highlighted');
+      const badge = document.createElement('div');
+      badge.className = 'profile-match-badge';
+      badge.innerHTML = '★ Your Profile';
+      card.insertBefore(badge, card.firstChild);
+    }
+  });
+}
+
+// ═══ P1 PROGRESS ═══
+function updateP1Progress() {
+  const rc = document.querySelectorAll('#p1 .review-checkbox');
+  const pc = document.querySelectorAll('#p1 .port-check');
+  const total = rc.length + pc.length;
+  let checked = 0;
+  rc.forEach(c=>{if(c.checked)checked++});
+  pc.forEach(c=>{if(c.checked)checked++});
+  const pct = Math.round((checked/total)*100);
+  document.getElementById('p1ProgressFill').style.width = pct+'%';
+  document.getElementById('p1ProgressPct').textContent = pct+'%';
+  saveState();
+}
+
+// ═══ PERSIST STATE ═══
+function saveState() {
+  try {
+    const state = {};
+    document.querySelectorAll('input[type=checkbox]').forEach(c=>state[c.id]=c.checked);
+    document.querySelectorAll('.check-btn').forEach(b=>state[b.id]=b.classList.contains('checked'));
+    document.querySelectorAll('select').forEach(s=>state[s.id]=s.value);
+    document.querySelectorAll('textarea').forEach(t=>state[t.id]=t.value);
+    document.querySelectorAll('input[type=text]').forEach(t=>state[t.id]=t.value);
+    state['_tend'] = JSON.stringify(scores.tendency);
+    state['_levels'] = JSON.stringify(levelSelections);
+    localStorage.setItem('nlp-workbook-v2', JSON.stringify(state));
+  } catch(e){}
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem('nlp-workbook-v2');
+    if (!raw) return;
+    const state = JSON.parse(raw);
+    document.querySelectorAll('input[type=checkbox]').forEach(c=>{if(state[c.id])c.checked=true});
+    document.querySelectorAll('.check-btn').forEach(b=>{if(state[b.id])b.classList.add('checked')});
+    document.querySelectorAll('select').forEach(s=>{if(state[s.id])s.value=state[s.id]});
+    document.querySelectorAll('textarea').forEach(t=>{if(state[t.id])t.value=state[t.id]});
+    document.querySelectorAll('input[type=text]').forEach(t=>{if(state[t.id])t.value=state[t.id]});
+    if (state['_tend']) { Object.assign(scores.tendency, JSON.parse(state['_tend'])); Object.keys(scores.tendency).forEach(d=>selectTendency(d,scores.tendency[d])); }
+    if (state['_levels']) {
+      Object.assign(levelSelections, JSON.parse(state['_levels']));
+      Object.keys(levelSelections).forEach(d => updateLevelVisuals(d));
+    }
+    for (let i=1;i<=7;i++) updateDelta(i);
+    updateP1Progress();
+  } catch(e){}
+}
+
+// ═══ EXPORT ═══
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2800);
+}
+function copyHTML() {
+  const html = document.documentElement.outerHTML;
+  navigator.clipboard.writeText(html)
+    .then(()=>showToast('✓ Full HTML copied to clipboard'))
+    .catch(()=>{ const ta=document.createElement('textarea');ta.value=html;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);showToast('✓ HTML copied to clipboard'); });
+}
+function downloadHTML() {
+  const html = document.documentElement.outerHTML;
+  const blob = new Blob([html],{type:'text/html'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'next-level-workbook.html';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('✓ Downloading next-level-workbook.html');
+}
+function showModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay.open').forEach(m=>m.classList.remove('open'));
+    if (document.getElementById('drawer').classList.contains('open')) toggleDrawer();
+  }
+});
+
+// ═══ INIT ═══
+loadState();
+updateSummaryTable();
+</script>
+</body>
+</html>
